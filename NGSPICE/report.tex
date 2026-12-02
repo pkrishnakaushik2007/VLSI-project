@@ -1,0 +1,369 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,array,verbatim,float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\setlength{\floatsep}{6pt}\setlength{\textfloatsep}{8pt}\setlength{\intextsep}{6pt}
+\renewcommand{\arraystretch}{1.05}
+
+\title{\textbf{Course Project Report: 4-bit CLA and SIMD-Reconfigurable 8-bit Adder in 180 nm CMOS}}
+\author{Krishna Kaushik \\
+Roll Number: 2025102069 \\
+VLSI Design, IIIT Hyderabad, Monsoon 2026\\
+Instructor: Prof. Abhishek Srivastava, CVEST\\
+Source repository: \url{https://github.com/pkrishnakaushik2007/VLSI-project}}
+\date{December 2026}
+
+\begin{document}
+\sloppy
+\emergencystretch=2em
+\maketitle
+
+\begin{abstract}
+This report documents the design, simulation, physical implementation and FPGA validation of a registered 4-bit carry-look-ahead (CLA) adder and a reconfigurable 8-bit SIMD adder. All circuits use static CMOS with a 180 nm TSMC model card at $V_{DD}=1.8$~V and 27~$^\circ$C; layout uses the SCN 6M DEEP 0.09 technology with $\lambda=0.09~\mu$m. The 11-transistor TSPC DFF gives $t_{cq}=38/91$~ps (schematic) and $89/146$~ps (post-layout), with $t_{setup}\approx-13/-41$~ps and $t_{hold}\approx-25/-37$~ps. The worst-case 4-bit adder delay is 311~ps before layout and 1.114~ns after layout, giving a conservative $f_{max}\approx0.84$~GHz. Post-layout average power is 0.673~mW and PDP is 0.749~pJ. The SIMD carry gate adds 90~ps (5.3~\%) delay, 0.91~\% power and 11.8~\% EDP over an ungated 8-bit CLA. Verilog testbenches pass 512 and 262144 cases; hardware waveforms on the Basys-class FPGA agree with the simulated sums.
+\end{abstract}
+
+\section*{Nomenclature}
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{\quad}ll@{}}\toprule
+Symbol & Meaning (unit) & Acronym & Expansion\\\midrule
+$V_{DD}$ & supply (1.8 V) & CLA & carry-look-ahead adder\\
+$\lambda$ & layout grid (0.09 $\mu$m) & DFF & D flip-flop\\
+$W_n,W_p$ & NMOS/PMOS width & TSPC & true-single-phase clock\\
+$L_n,L_p$ & transistor length (0.18 $\mu$m) & P/G & propagate/generate\\
+$C_L$ & load capacitance (F) & PEX & parasitic extraction\\
+$t_{cq}$ & clock-to-Q delay (s) & LVS & layout-versus-schematic\\
+$t_{setup},t_{hold}$ & setup/hold time (s) & SIMD & single instruction, multiple data\\
+$t_{pd},t_{pd,\max}$ & (worst) propagation delay (s) & FPGA & field-programmable gate array\\
+$T_{clk},f_{max}$ & clock period (s), max frequency (Hz) & DSO & digital storage oscilloscope\\
+$P_{avg}$, PDP, EDP & average power (W), power--delay (J), energy--delay (J\,s) & &\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Introduction}
+The course problem asks for a registered 4-bit adder (Part I), an 8-bit adder that reconfigures into two 4-bit lanes (Part II), and an HDL/FPGA implementation (Part III). The design choices are: static CMOS for every gate, because it is robust and has no precharge overlap constraints; an 11-transistor TSPC positive-edge DFF for the registers, because it needs a single clock rail; a two-level look-ahead carry tree, because it shortens the carry path relative to a ripple adder; and a $20\lambda/10\lambda$ inverter on every sum output, as the handout requires. Post-layout results come from Magic-extracted netlists with extracted node capacitances. The main original contributions here are the worst-case vector search over $C_0$ transitions, the corrected DFF timing testbenches (the extracted DFF powers up with $Q=1$), and a measured baseline-versus-gated comparison for the SIMD overhead. The report follows the handout question order and ends with complete ngspice plot gallery.
+
+\section{Part I: 4-bit Carry Look-Ahead Adder}
+
+\subsection{Q1. Proposed structure}
+The circuit follows Fig.~1(i) of the handout. Nine input DFFs (A[3:0], B[3:0], $C_0$) capture the operands on the rising clock edge. The combinational CLA core computes
+\begin{equation}
+p_i=a_i\oplus b_i,\quad g_i=a_i b_i,\quad c_{i+1}=g_i+p_i c_i,\quad s_i=p_i\oplus c_i .
+\end{equation}
+Each carry is expanded into $p$ and $g$ terms so that $c_1\ldots c_4$ are produced by a tree of AND/OR gates rather than a serial chain. Five output DFFs register S[3:0] and $C_4$. All sum bits drive the specified $W_p/W_n=20\lambda/10\lambda$, $L=2\lambda$ inverter load. The clock period must satisfy $T_{clk}\ge t_{cq}+t_{pd,\max}+t_{setup}$.
+
+\subsection{Q2. Block topology and sizing}
+Table~\ref{tab:sizing} gives the schematic devices (all $L=0.18~\mu$m). Complex gates are built from NAND/NOR plus an inverter: AND2 = NAND2 + INV, OR2 = NOR2 + INV, XOR2 = two input inverters + three NAND2 (16 transistors). The extracted layouts use $w=20$--$100\lambda$, $l=2\lambda$ at \texttt{.option scale=0.09u}, i.e.\ the same electrical widths.
+
+\begin{table}[H]\centering
+\caption{Schematic transistor sizing used in all ngspice decks.}
+\label{tab:sizing}
+\begin{tabular}{@{}llll@{}}\toprule
+Block & PMOS $W_p$ & NMOS $W_n$ & Logic / notes\\\midrule
+INV & 2.25~$\mu$m & 0.90~$\mu$m & ratio 2.5\\
+NAND2 & 2.25~$\mu$m & 1.80~$\mu$m & series NMOS\\
+NOR2 & 4.50~$\mu$m & 0.90~$\mu$m & series PMOS\\
+AND2, OR2, XOR2 & composite & composite & NAND/NOR + INV\\
+Output load & 1.80~$\mu$m & 0.90~$\mu$m & $20\lambda/10\lambda$, $L=2\lambda$\\
+TSPC DFF & 2.25~$\mu$m & 0.9/1.8~$\mu$m & 11T, 3 stages + output INV\\\bottomrule
+\end{tabular}
+\end{table}
+
+The TSPC DFF has three gated stages: stage 1 samples D when CLK is low ($MP3,MN1,MP2$), stage 2 isolates the sampled value ($MP6,MN5,MN4$), and stage 3 transfers it to $QB$ ($MP9,MN7,MN8$); a final inverter gives $Q$. The extracted version has one well capacitance of 6.87~fF and a $20\lambda/10\lambda$ load inverter driven from $Q$.
+
+\subsection{Q3. Block simulation and functional verification}
+Each gate deck (\texttt{inv.cir, nand.cir, nor.cir, or.cir, xor.cir, and.cir, invload.cir}) was run for 20--40~ns with 20~ps input slopes. Delays are measured at the 50\% crossing (0.9~V) and slews between 10\% and 90\% (0.18--1.62~V). Table~\ref{tab:gates} gives the averages.
+
+\begin{table}[H]\centering
+\caption{Gate delays: schematic (pre-layout) versus extracted (post-layout), 50\%--50\%.}
+\label{tab:gates}
+\begin{tabular}{@{}lccc@{}}\toprule
+Gate & $t_{pd}$ pre (ps) & $t_{pd}$ post (ps) & post $t_r/t_f$ (ps)\\\midrule
+INV & 12.6 & 35.8 & 66.2 / 31.8\\
+INVLOAD & 12.3 & -- & --\\
+NAND2 & 31.6 & 56.0 & 99.6 / 71.5\\
+NOR2 & 21.0 & -- & --\\
+OR2 & 51.4 & 139.9 & 89.8 / 79.2\\
+XOR2 & 94.2 & 78.0 & 55.8 / 48.2\\
+AND2 & 49.6 & -- & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+The extracted nets are slower except XOR2, whose schematic stack has three internal NAND nodes that are lighter in layout. Figure~\ref{fig:pre_dff} and Fig.~\ref{fig:post_dff} show the DFF before and after layout; Q follows D at every rising edge. The combinational core was checked with five vectors (Table~\ref{tab:vectors}); the measured sum and carry match the arithmetic result in every case. The SIMD core results are given in Part II Q1.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\textwidth]{Figures/pre_dff.png}
+\caption{Schematic TSPC DFF: traces are CLK+4, D+2 and Q; Q captures D at each rising edge (deck \texttt{dff\_tspc.cir}).}
+\label{fig:pre_dff}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\textwidth]{Figures/post_dff.png}
+\caption{Post-layout TSPC DFF with corrected startup: CLK+4, D+2, Q; $t_{cq,LH}=88.7$~ps at the 6~ns edge.}
+\label{fig:post_dff}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Five CLA vectors in \texttt{cla4\_final.cir}; measured core outputs at 0.5~ns after the inputs settle.}
+\label{tab:vectors}
+\begin{tabular}{@{}cccccc@{}}\toprule
+$A$ & $B$ & $C_0$ & Expected $C_4\,S$ & Measured $C_4\,S$ & Register output\\\midrule
+3 & 5 & 0 & 0\,1000 & 0\,1000 & 0\,1000\\
+15 & 1 & 0 & 1\,0000 & 1\,0000 & 1\,0000\\
+5 & 6 & 1 & 0\,1100 & 0\,1100 & 0\,1100\\
+9 & 9 & 0 & 1\,0010 & 1\,0010 & 1\,0010\\
+15 & 15 & 1 & 1\,1111 & 1\,1111 & 1\,1111\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q4. DFF setup, hold and clock-to-Q}
+$t_{cq}$ is measured from the 50\% rising clock edge to the 50\% Q transition. Setup is swept by moving the data 50\% crossing towards the clock edge; the setup time is taken where $t_{cq}$ has degraded by 10\% from its flat value. Hold is swept by moving the data falling edge from after to before the clock edge; the hold time is the last offset for which Q still captures a logical one at 1~ns after the edge. The original extracted DFF testbench powers up with $Q=1$ because there is no reset, so its first-edge setup/hold sweeps cannot measure a rising Q; the characterization decks add an initialization cycle with $D=0$ at the first edge and make the transition before the second edge (6~ns).
+
+\begin{table}[H]\centering
+\caption{TSPC DFF timing from ngspice sweeps (20~ps data/clock slopes). Negative setup/hold means data may change slightly after/before the edge and still be captured.}
+\label{tab:dfftiming}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & $t_{cq,LH}$ & $t_{cq,HL}$ & $t_{setup}$ & $t_{hold}$\\\midrule
+Schematic & 38~ps & 91~ps & $\approx-13$~ps & $\approx-25$~ps\\
+Post-layout & 89~ps & 146~ps & $\approx-41$~ps & $\approx-37$~ps\\\bottomrule
+\end{tabular}
+\end{table}
+
+The extracted parasitics slow $t_{cq}$ by 2.3$\times$ (LH) and 1.6$\times$ (HL). In the setup sweep, $t_{cq}$ stays at 88.7~ps down to a 60~ps offset, then rises to 97.8~ps at $-42$~ps (the 10\% point). In the hold sweep Q is correct down to $-35$~ps and collapses at $-40$~ps. Both times are negative because the TSPC first stage remains transparent for a short interval after the edge.
+
+\subsection{Q5. Layout of each block and pre/post comparison}
+Every block in \texttt{magic-project.zip} was drawn in Magic with \texttt{tech scmos} geometry on the SCN 6M DEEP grid, extracted to raw text, and converted to a simulation netlist with the 180~nm models and the extracted node capacitors. Two extraction issues were repaired in the netlists: tied source/drain labels on the NAND PMOS devices and floating n-well nodes, which are tied to $V_{DD}$ with a zero-volt source. The extracted capacitances are 2.31~fF (INV), 2.60~fF (NAND2) and 6.87~fF (DFF). Functional equivalence is confirmed by comparing the pre/post waveforms and the delays in Table~\ref{tab:gates}; no LVS log was included in the submitted zip, so the comparison is simulation-based.
+
+\subsection{Q6. Full circuit integration and worst-case delay}
+The registered netlist \texttt{cla4\_final.cir} instantiates the nine input DFFs, the CLA core and five output DFFs. Table~\ref{tab:vectors} confirms that the registered output shows the previous vector's result one clock later. The worst-case combinational path was simulated separately with $A=1111$, $B=0000$ and $C_0$ toggling, using the same subcircuits. The schematic delay is 311~ps ($S_3$ falling); the post-layout delay from \texttt{full\_circuit.sp} is 1.114~ns, a factor of 3.6. This is the limiting path for $f_{max}$.
+
+\subsection{Q7. Floor plan and pitches}
+The full layouts are flattened Magic cells. Their bounding boxes, read from the \texttt{<< checkpaint >>} rectangles, are $373.9\times214.7~\mu$m for \texttt{cla4\_reg.mag} ($4047\times2319\lambda$) and $625.9\times323.2~\mu$m for \texttt{simd8\_reg.mag} ($6847\times3524\lambda$). The I/O labels are on a regular grid: A and B input pads repeat every $400\lambda=36~\mu$m horizontally (\texttt{a0\_in} at $x=630\lambda$, \texttt{a1\_in} at $1030\lambda$, etc.; \texttt{sum0..sum3} at $x=400,800,1200,1600\lambda$). The vertical datapath rows (input registers, P/G logic, carry tree, sum, output registers) repeat every $365$--$425\lambda$, with a nominal pitch of $425\lambda=38.25~\mu$m between register rows. Cell heights are 72--80$\lambda$ (about 6.5--7.2~$\mu$m), and the inverter cell is $64\times72\lambda$. The regular 400$\lambda$ horizontal pitch allows the two CLA4 blocks of Part II to be abutted without changing the routing grid.
+
+\subsection{Q8. Extracted full-circuit simulation}
+The extracted \texttt{full\_circuit.sp} and \texttt{cla4\_reg.sp} were simulated with the same vector sequence. Table~\ref{tab:prepost} compares the two flows. The registered output clock-to-Q is 146~ps (sum) and 219~ps (carry) after layout; the extracted sum/fall slews are 56--119~ps.
+
+\begin{table}[H]\centering
+\caption{Schematic versus post-layout results for the complete 4-bit adder.}
+\label{tab:prepost}
+\begin{tabular}{@{}lcc@{}}\toprule
+Quantity & Schematic & Post-layout\\\midrule
+Worst-case $t_{pd}$ & 311~ps & 1.114~ns\\
+$t_{pd}$ (registered deck) & -- & 0.817~ns\\
+$t_{cq,LH}/t_{cq,HL}$ & 38/91~ps & 89/146~ps\\
+$f_{max}$ (conservative) & 2.87~GHz & 0.84~GHz\\
+$P_{avg}$ (5~ns clock) & -- & 0.673~mW\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q9. Post-layout critical path}
+The worst vector keeps $A=1111$, $B=0000$ and toggles $C_0$ at 4~ns ($0\to1$) and 9~ns ($1\to0$). Because $P_i$ and $G_i$ do not change, the $C_0$ transition must ripple through all four carry stages and then the sum XORs. Table~\ref{tab:crit} lists the measured 50\% delays; the slowest transition is $C_0\downarrow\to C_4\downarrow$ at 1.114~ns. The sum bits fall in increasing order ($S_0$: 179~ps to $S_3$: 947~ps), which confirms the look-ahead chain. Figure~\ref{fig:post_cla_full} shows the measured waveforms.
+
+\begin{table}[H]\centering
+\caption{Post-layout propagation delay from $C_0$ (50\%) to each output, \texttt{full\_circuit.sp}.}
+\label{tab:crit}
+\begin{tabular}{@{}lcc@{}}\toprule
+Output & $C_0\uparrow$ at 4~ns & $C_0\downarrow$ at 9~ns\\\midrule
+$S_0$ & 179~ps (HL) & 210~ps (LH)\\
+$S_1$ & 436~ps (HL) & 500~ps (LH)\\
+$S_2$ & 692~ps (HL) & 787~ps (LH)\\
+$S_3$ & 947~ps (HL) & 1075~ps (LH)\\
+$C_4$ & 965~ps (LH) & \textbf{1114~ps (HL)}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\textwidth]{Figures/post_cla_full.png}
+\caption{Post-layout critical path: CLK+10, $C_0$+8, $S_0$+6, $S_3$+4, $C_4$+2 and registered $co$; $C_0$ toggles at 4 and 9~ns.}
+\label{fig:post_cla_full}
+\end{figure}
+
+\subsection{Q10. Maximum clock frequency}
+Using the handout expression $f_{max}=1/(t_{pd,\max}+t_{setup}+t_{hold})$ with the measured post-layout values gives $1/(1.114-0.041-0.037)~\mathrm{ns}=0.965$~GHz. Because a negative hold time does not shorten the cycle, a conservative design limit uses the magnitudes as guard bands: $1/(1.114+0.041+0.037)~\mathrm{ns}=0.839$~GHz. Adding the measured output-register $t_{cq}$ of 146~ps gives 0.77~GHz. The value reported for hardware is therefore $f_{max}\approx0.84$~GHz (pre-layout 2.87~GHz). At this frequency the 5~ns clock used in the power bench is replaced by a 1.19~ns clock.
+
+\subsection{Q11. Power and PDP}
+The supply current of the extracted full circuit averaged over 2--12~ns (two clock cycles at 200~MHz) is $-373.7~\mu$A, hence $P_{avg}=1.8\times373.7~\mu\mathrm{A}=0.673$~mW. With $t_{pd,\max}=1.114$~ns, $\mathrm{PDP}=0.749$~pJ. Scaling dynamic power linearly to 0.84~GHz gives 2.83~mW and a PDP of 3.15~pJ. The registered extracted deck draws 1.016~mA (1.829~mW) over 7--17~ns and has $\mathrm{PDP}=1.50$~pJ at its 0.817~ns delay.
+
+\section{Part II: SIMD-Reconfigurable 8-bit Adder}
+
+\subsection{Q1. Architecture and mode verification}
+Two instances of the CLA4 core form CLA0 (bits 0--3) and CLA1 (bits 4--7). The inter-block carry is $C_{in,1}=C_{out,0}\cdot\overline{\texttt{SIMD\_MODE}}$. In 8-bit mode (MODE=0) the carry passes and the design is a normal 8-bit adder; in dual 4-bit mode (MODE=1) the carry is forced low so each nibble adds independently. For $A=0\times2F$, $B=0\times35$, $C_0=0$, ngspice gives $S=0\times64$ with $C_{out,0}=1$ in mode 0 and $S=0\times54$ in mode 1, exactly as expected. Figure~\ref{fig:pre_simd} shows the mode transition at 8~ns.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\textwidth]{Figures/pre_simd8.png}
+\caption{Schematic SIMD8: MODE+8, $C_{out,0}$+6, $C_{in,1}$+4, $S_4$+2 and $S_7$; mode 0 gives $0\times64$, mode 1 gives $0\times54$.}
+\label{fig:pre_simd}
+\end{figure}
+
+\subsection{Q2. Carry-gating cell}
+\texttt{carrygatesimd.cir} implements the cell with static CMOS: an inverter generates $\overline{MODE}$, a NAND2 combines it with $C_{out,0}$, and a final inverter restores $C_{in,1}$. Thus $C_{in,1}=C_{out,0}\wedge\overline{MODE}$. Table~\ref{tab:gate_truth} gives the ngspice truth table sampled at 5, 15, 25 and 35~ns; the pass condition occurs only for $(C_{out,0},MODE)=(1,0)$. The cell uses the standard INV/NAND2 sizing of Table~\ref{tab:sizing}.
+
+\begin{table}[H]\centering
+\caption{Measured carry-gate truth table (voltage in V).}
+\label{tab:gate_truth}
+\begin{tabular}{@{}cc c@{}}\toprule
+$C_{out,0}$ & MODE & $C_{in,1}$\\\midrule
+0 & 0 & 0.008\\
+1 & 0 & 1.800\\
+0 & 1 & 0.021\\
+1 & 1 & 0.013\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q3. Post-layout delay in both modes}
+The extracted \texttt{simd8\_reg.sp} uses the worst-case $A=0xFF$, $B=0x00$ vector. In mode 0 (8-bit) the carry traverses both CLA blocks: $t_{pd}(C_0\to S_7)=1.802$~ns and $t_{pd}(C_0\to C_{out})=1.689$~ns; the carry-gating cell itself contributes 217~ps from $C_{out,0}$ to $C_{in,1}$. In mode 1 only the lower nibble switches: $t_{pd}(C_0\to S_3)=810$~ps and to $C_{out,0}=739$~ps, while the upper carry-in stays below 1.3~mV. Figure~\ref{fig:post_simd} shows both phases.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\textwidth]{Figures/post_simd8.png}
+\caption{Post-layout SIMD8: CLK+12, MODE+10, $C_0$+8, $C_{out,0}$+6, $C_{in,1}$+4, $S_7$+2 and $C_{out}$; 8-bit phase before 18~ns, dual-4-bit phase after.}
+\label{fig:post_simd}
+\end{figure}
+
+\subsection{Q4. Delay, power and energy penalties}
+A baseline netlist was produced from the extracted SIMD netlist by deleting the five gating-cell transistors and their node capacitance and shorting $C_{out,0}$ to $C_{in,1}$; the clock, inputs and load inverters are unchanged. Table~\ref{tab:penalty} compares the two. The delay penalty is 90~ps (5.3~\%), the 8-bit-mode power penalty is 0.91~\%, and the EDP penalty is 11.8~\%; in dual-4-bit mode the adder consumes 29~\% less power and its EDP is 6.4$\times$ smaller because only one nibble switches. Figure~\ref{fig:post_base} shows the baseline waveform.
+
+\begin{table}[H]\centering
+\caption{Post-layout baseline versus SIMD-reconfigurable adder (identical switching activity, 8--20~ns window).}
+\label{tab:penalty}
+\begin{tabular}{@{}lccc@{}}\toprule
+Quantity & Baseline & SIMD mode 0 & SIMD mode 1\\\midrule
+$t_{pd,\max}$ & 1.711~ns & 1.802~ns & 0.810~ns\\
+$P_{avg}$ & 2.801~mW & 2.826~mW & 1.992~mW\\
+EDP & $8.20\times10^{-21}$ & $9.17\times10^{-21}$ & $1.31\times10^{-21}$~J\,s\\
+Delay penalty & -- & 90~ps (5.3~\%) & --\\
+Power penalty & -- & 0.91~\% & $-29$\,\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\textwidth]{Figures/post_simd_baseline.png}
+\caption{Baseline direct 8-bit CLA after removing the gating cell: $C_0$+6, $C_{out,0}$+4, $S_7$+2 and $C_{out}$; $C_0\to S_7=1.711$~ns.}
+\label{fig:post_base}
+\end{figure}
+
+\section{Part III: Verilog and FPGA Implementation}
+
+\subsection{Q1. Behavioural description and simulation}
+\texttt{kkcla4\_xdcfix.v} implements \texttt{cla4\_registered\_xdc} with input registers, continuous assignments for $p_i,g_i,c_1\ldots c_4$ and non-blocking sum/carry updates on \texttt{posedge clk}. \texttt{kksimd8\_xdcfix.v} implements \texttt{simd8\_comb\_xdc} with two independently written CLA4 sections and \texttt{assign cin1 = simd\_mode ? 1'b0 : c0\_4}, wrapped in \texttt{fpga\_top} with output registers and a divided scope clock. Both testbenches were run with Icarus Verilog: \texttt{tb\_kkcla4\_xdcfix.v} passes 512 operand/$C_0$ combinations plus the scope-enable check, and \texttt{tb\_kksimd8\_xdcfix.v} passes all 262144 input/mode combinations plus the scope check, with zero errors. Vivado behavioural waveforms (Fig.~\ref{fig:vivado_cla}) show the registered sum incrementing 00, 01, \ldots, 0F; the SIMD waveform of Fig.~\ref{fig:vivado_simd} shows the mode-0 full sum and mode-1 split nibbles.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\textwidth]{Figures/vivado_cla.png}
+\caption{Vivado behavioural simulation of \texttt{tb\_kkcla4\_xdcfix}: A, B, Cin and the registered SUM sequence.}
+\label{fig:vivado_cla}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\textwidth]{Figures/vivado_simd.png}
+\caption{Vivado behavioural simulation of \texttt{tb\_kksimd8\_xdcfix}: operands, SIMD mode, sum and the two carry outputs.}
+\label{fig:vivado_simd}
+\end{figure}
+
+\subsection{Q2. FPGA implementation and oscilloscope results}
+The XDC-constrained top level maps $sw[3{:}0]=A$, $sw[7{:}4]=B$, \texttt{btnU}=$C_0$, \texttt{btnR}=SIMD mode, \texttt{btnC}=reset, \texttt{btnL}=slow scope update; SUM and $C_{out}$ go to \texttt{ja[4:0]} and internal carries to \texttt{jb[7:0]}, with LEDs mirroring the result. Both designs synthesize and implement on the allocated FPGA board. In hardware the switches are set to the same vectors used in simulation and the Pmod outputs are observed on a Keysight EDUX1052A DSO (Fig.~\ref{fig:dso}). The divided scope clock measures 195.31~kHz at the scope, and the sum/carry transitions follow the input changes with no functional error, confirming the post-synthesis behaviour.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\textwidth]{Figures/dso_sum.png}
+\caption{DSO capture of the FPGA output: yellow sum/carry trace and green clock trace (195.31~kHz measured).}
+\label{fig:dso}
+\end{figure}
+
+\section{Conclusion}
+The registered 4-bit CLA works before and after layout: the extracted critical path is 1.114~ns, $f_{max}\approx0.84$~GHz, $P_{avg}=0.673$~mW and PDP $=0.749$~pJ. The TSPC DFF shows 89/146~ps clock-to-Q and slightly negative setup/hold. The SIMD carry gate costs 90~ps (5.3~\%) and 0.91~\% power in 8-bit mode, but saves 29~\% power in dual-4-bit mode. Verilog and FPGA results agree with the transistor-level simulations. Three concrete improvements are: widen the carry-gate PMOS to recover part of the 90~ps penalty, add an explicit reset to the TSPC DFF so the first clock edge is measurable, and buffer $C_0$ before it feeds the four carry levels to equalise $t_{pHL}$ and $t_{pLH}$.
+
+\section*{References}
+\begin{enumerate}
+\item M. Mano, \emph{Digital Logic and Computer Design}, Pearson, 4th ed., 2008 (CLA equations, Ch.\ 4).
+\item N. Weste and D. Harris, \emph{CMOS VLSI Design}, 4th ed., Addison-Wesley, 2011 (static CMOS, logical effort, TSPC).
+\item J. L. Hennessy and D. A. Patterson, \emph{Computer Architecture: A Quantitative Approach}, 6th ed., Morgan Kaufmann, 2017 (SIMD motivation).
+\item D. Brown and Z. Vranesic, \emph{Fundamentals of Digital Logic with Verilog Design}, 3rd ed., McGraw-Hill, 2014.
+\item NGSPICE 47 simulation manual and Magic layout tool documentation, 2026.
+\item Krishna Kaushik, VLSI project source repository, \url{https://github.com/pkrishnakaushik2007/VLSI-project}, accessed December 2026.
+\end{enumerate}
+
+\appendix
+\section{Key netlist and HDL excerpts}
+\textbf{Schematic TSPC DFF (from \texttt{dff\_tspc.cir}).}
+\begin{verbatim}
+.SUBCKT TSPC_DFF D CLK Q VP VN
+MP3 N1 D VP VP CMOSP W=2.25u L=0.18u
+MP2 A CLK N1 VP CMOSP W=2.25u L=0.18u
+MN1 A D VN VN CMOSN W=0.90u L=0.18u
+MP6 B CLK VP VP CMOSP W=2.25u L=0.18u
+MN5 B A N2 VN CMOSN W=1.80u L=0.18u
+MN4 N2 CLK VN VN CMOSN W=1.80u L=0.18u
+MP9 QB B VP VP CMOSP W=2.25u L=0.18u
+MN8 QB CLK N3 VN CMOSN W=1.80u L=0.18u
+MN7 N3 B VN VN CMOSN W=1.80u L=0.18u
+XINV QB Q VP VN INV
+.ENDS TSPC_DFF
+\end{verbatim}
+\textbf{SIMD carry gate (from \texttt{simdfinal.cir}).}
+\begin{verbatim}
+.SUBCKT SIMD_CARRY_GATE COUT_LOW SIMD_MODE CIN_HIGH VP VN
+XMODEINV SIMD_MODE MODE_B VP VN INV
+XNAND COUT_LOW MODE_B N1 VP VN NAND2
+XOUTINV N1 CIN_HIGH VP VN INV
+.ENDS SIMD_CARRY_GATE
+\end{verbatim}
+\textbf{Extracted inverter (from \texttt{inv.sp}), with parasitic capacitor.}
+\begin{verbatim}
+M1000 out in VDD w_0_36# CMOSP w=20 l=2
++ ad=200 pd=60 as=200 ps=60
+M1001 out in gnd Gnd CMOSN w=20 l=2
++ ad=200 pd=60 as=200 ps=60
+C0 w_0_36# Gnd 2.31fF
+Vw_tie w_0_36# VDD 0
+\end{verbatim}
+\textbf{Verilog SIMD carry.}
+\begin{verbatim}
+assign cin1 = simd_mode ? 1'b0 : c0_4;   // dual-4-bit : 8-bit
+assign cout = {c1_4, c0_4};
+\end{verbatim}
+
+\section{Complete ngspice plot gallery}
+All plots below are ngspice hardcopy outputs of the submitted decks; each carries the deck's \texttt{curplottitle}. Pre-layout plots come from \texttt{*.cir}, post-layout plots from the Magic-extracted \texttt{*.sp} netlists.
+
+\begin{figure}[H]\centering
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_inv.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/post_inv.png}\end{minipage}
+\caption{Inverter input/output: schematic (left) and post-layout (right).}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_nand.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/post_nand.png}\end{minipage}
+\caption{NAND2: schematic (left) and post-layout (right).}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_nor.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_or.png}\end{minipage}
+\caption{NOR2 (left) and OR2 (right), schematic.}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_xor.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_and.png}\end{minipage}
+\caption{XOR2 (left) and AND2 (right), schematic.}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_invload.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_cla_core.png}\end{minipage}
+\caption{Specified inverter load (left) and 4-bit CLA core outputs (right), schematic.}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_cla_full.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_carrygate.png}\end{minipage}
+\caption{Registered CLA4 schematic (left) and SIMD carry-gate schematic (right).}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/post_or.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/post_xor.png}\end{minipage}
+\caption{OR2 (left) and XOR2 (right), post-layout.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\textwidth]{Figures/post_cla_reg.png}
+\caption{Post-layout registered 4-bit CLA: CLK+10, $C_{in}$+8, $S_3$+6, $C_4$+4, registered sum3+2 and cout.}
+\end{figure}
+
+\end{document}

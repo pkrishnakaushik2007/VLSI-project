@@ -1,0 +1,94 @@
+magic
+tech scmos
+<< ndiffusion >>
+rect 10 8 32 28
+rect 22 8 44 28
+rect 80 8 102 28
+rect 92 8 114 28
+rect 158 8 180 28
+<< polysilicon >>
+rect 20 0 22 32
+rect 32 0 34 32
+rect 20 40 22 68
+rect 48 40 50 68
+rect 90 0 92 32
+rect 102 0 104 32
+rect 90 40 92 68
+rect 118 40 120 68
+rect 168 0 170 32
+rect 168 40 170 68
+<< ndcontact >>
+rect 12 16 16 20
+rect 36 16 40 20
+rect 82 16 86 20
+rect 106 16 110 20
+rect 160 16 164 20
+rect 172 16 176 20
+<< pdiffusion >>
+rect 10 44 32 64
+rect 38 44 60 64
+rect 80 44 102 64
+rect 108 44 130 64
+rect 158 44 180 64
+<< pdcontact >>
+rect 12 52 16 56
+rect 24 52 28 56
+rect 40 52 44 56
+rect 52 52 56 56
+rect 82 52 86 56
+rect 94 52 98 56
+rect 110 52 114 56
+rect 122 52 126 56
+rect 160 52 164 56
+rect 172 52 176 56
+<< metal1 >>
+rect 10 14 18 22
+rect 34 14 42 22
+rect 10 50 18 58
+rect 22 50 30 58
+rect 38 50 46 58
+rect 50 50 58 58
+rect 80 14 88 22
+rect 104 14 112 22
+rect 80 50 88 58
+rect 92 50 100 58
+rect 108 50 116 58
+rect 120 50 128 58
+rect 158 14 166 22
+rect 170 14 178 22
+rect 158 50 166 58
+rect 170 50 178 58
+<< nwell >>
+rect 0 36 210 72
+<< labels >>
+rlabel ndiffusion 12 16 14 20 1 gnd
+rlabel ndiffusion 26 16 28 20 1 i_mb
+rlabel polysilicon 20 0 22 32 1 MODE
+rlabel ndiffusion 24 16 26 20 1 i_mb
+rlabel ndiffusion 38 16 40 20 1 MODEB
+rlabel polysilicon 32 0 34 32 1 MODE
+rlabel pdiffusion 12 52 14 56 1 VDD
+rlabel pdiffusion 26 52 28 56 1 MODEB
+rlabel polysilicon 20 40 22 68 1 MODE
+rlabel pdiffusion 40 52 42 56 1 VDD
+rlabel pdiffusion 54 52 56 56 1 MODEB
+rlabel polysilicon 48 40 50 68 1 MODE
+rlabel ndiffusion 82 16 84 20 1 gnd
+rlabel ndiffusion 96 16 98 20 1 i_cg
+rlabel polysilicon 90 0 92 32 1 Cin
+rlabel ndiffusion 94 16 96 20 1 i_cg
+rlabel ndiffusion 108 16 110 20 1 Ncg
+rlabel polysilicon 102 0 104 32 1 MODEB
+rlabel pdiffusion 82 52 84 56 1 VDD
+rlabel pdiffusion 96 52 98 56 1 Ncg
+rlabel polysilicon 90 40 92 68 1 Cin
+rlabel pdiffusion 110 52 112 56 1 VDD
+rlabel pdiffusion 124 52 126 56 1 Ncg
+rlabel polysilicon 118 40 120 68 1 MODEB
+rlabel ndiffusion 160 16 162 20 1 gnd
+rlabel ndiffusion 174 16 176 20 1 Cout
+rlabel polysilicon 168 0 170 32 1 Ncg
+rlabel pdiffusion 160 52 162 56 1 VDD
+rlabel pdiffusion 174 52 176 56 1 Cout
+rlabel polysilicon 168 40 170 68 1 Ncg
+<< end >>

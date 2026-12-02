@@ -1,0 +1,13 @@
+.option scale=0.09u
+
+M1000 nint A gnd Gnd nfet w=20 l=2
++  ad=200 pd=60 as=200 ps=60
+** SOURCE/DRAIN TIED
+M1001 out B out w_0_36# pfet w=20 l=2
++  ad=800 pd=240 as=0 ps=0
+M1002 out B nint Gnd nfet w=20 l=2
++  ad=200 pd=60 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1003 out A out w_0_36# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 w_0_36# Gnd 2.60fF

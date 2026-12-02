@@ -1,0 +1,144 @@
+magic
+tech scmos
+<< pdiffusion >>
+rect 10 44 32 64
+rect 22 44 44 64
+rect 50 44 72 64
+rect 90 44 112 64
+rect 140 44 162 64
+<< polysilicon >>
+rect 20 40 22 68
+rect 32 40 34 68
+rect 60 40 62 68
+rect 100 40 102 68
+rect 150 40 152 68
+rect 20 0 22 32
+rect 80 0 82 32
+rect 92 0 94 32
+rect 118 0 120 32
+rect 130 0 132 32
+rect 160 0 162 32
+<< pdcontact >>
+rect 12 52 16 56
+rect 36 52 40 56
+rect 52 52 56 56
+rect 64 52 68 56
+rect 92 52 96 56
+rect 104 52 108 56
+rect 142 52 146 56
+rect 154 52 158 56
+<< ndiffusion >>
+rect 10 8 32 28
+rect 70 8 92 28
+rect 82 8 104 28
+rect 108 8 130 28
+rect 120 8 142 28
+rect 150 8 172 28
+<< ndcontact >>
+rect 12 16 16 20
+rect 24 16 28 20
+rect 72 16 76 20
+rect 96 16 100 20
+rect 110 16 114 20
+rect 134 16 138 20
+rect 152 16 156 20
+rect 164 16 168 20
+<< metal1 >>
+rect 10 50 18 58
+rect 34 50 42 58
+rect 50 50 58 58
+rect 62 50 70 58
+rect 90 50 98 58
+rect 102 50 110 58
+rect 140 50 148 58
+rect 152 50 160 58
+rect 10 14 18 22
+rect 22 14 30 22
+rect 70 14 78 22
+rect 94 14 102 22
+rect 108 14 116 22
+rect 132 14 140 22
+rect 150 14 158 22
+rect 162 14 170 22
+rect 17 64 25 72
+rect 17 64 25 72
+rect 29 64 37 72
+rect 29 64 37 72
+rect 57 64 65 72
+rect 57 64 65 72
+rect 97 64 105 72
+rect 97 64 105 72
+rect 147 64 155 72
+rect 147 64 155 72
+rect 17 -2 25 6
+rect 17 -2 25 6
+rect 77 -2 85 6
+rect 77 -2 85 6
+rect 89 -2 97 6
+rect 89 -2 97 6
+rect 115 -2 123 6
+rect 115 -2 123 6
+rect 127 -2 135 6
+rect 127 -2 135 6
+rect 157 -2 165 6
+rect 157 -2 165 6
+<< polycontact >>
+rect 19 66 23 70
+rect 31 66 35 70
+rect 59 66 63 70
+rect 99 66 103 70
+rect 149 66 153 70
+rect 19 0 23 4
+rect 79 0 83 4
+rect 91 0 95 4
+rect 117 0 121 4
+rect 129 0 133 4
+rect 159 0 163 4
+<< nwell >>
+rect 0 36 190 72
+<< labels >>
+rlabel pdiffusion 12 52 14 56 1 VDD
+rlabel pdiffusion 26 52 28 56 1 tsp1_dff
+rlabel polysilicon 20 40 22 68 1 D
+rlabel pdiffusion 24 52 26 56 1 tsp1_dff
+rlabel pdiffusion 38 52 40 56 1 n2_dff
+rlabel polysilicon 32 40 34 68 1 CLK
+rlabel pdiffusion 52 52 54 56 1 VDD
+rlabel pdiffusion 66 52 68 56 1 n3_dff
+rlabel polysilicon 60 40 62 68 1 CLK
+rlabel pdiffusion 92 52 94 56 1 VDD
+rlabel pdiffusion 106 52 108 56 1 Qbar
+rlabel polysilicon 100 40 102 68 1 n3_dff
+rlabel pdiffusion 142 52 144 56 1 VDD
+rlabel pdiffusion 156 52 158 56 1 Q
+rlabel polysilicon 150 40 152 68 1 Qbar
+rlabel ndiffusion 12 16 14 20 1 n2_dff
+rlabel ndiffusion 26 16 28 20 1 gnd
+rlabel polysilicon 20 0 22 32 1 D
+rlabel ndiffusion 72 16 74 20 1 n3_dff
+rlabel ndiffusion 86 16 88 20 1 tsp2_dff
+rlabel polysilicon 80 0 82 32 1 n2_dff
+rlabel ndiffusion 84 16 86 20 1 tsp2_dff
+rlabel ndiffusion 98 16 100 20 1 gnd
+rlabel polysilicon 92 0 94 32 1 CLK
+rlabel ndiffusion 110 16 112 20 1 Qbar
+rlabel ndiffusion 124 16 126 20 1 tsp3_dff
+rlabel polysilicon 118 0 120 32 1 CLK
+rlabel ndiffusion 122 16 124 20 1 tsp3_dff
+rlabel ndiffusion 136 16 138 20 1 gnd
+rlabel polysilicon 130 0 132 32 1 n3_dff
+rlabel ndiffusion 152 16 154 20 1 Q
+rlabel ndiffusion 166 16 168 20 1 gnd
+rlabel polysilicon 160 0 162 32 1 Qbar
+rlabel metal1 17 64 25 72 1 D
+rlabel metal1 29 64 37 72 1 CLK
+rlabel metal1 57 64 65 72 1 CLK
+rlabel metal1 97 64 105 72 1 n3_dff
+rlabel metal1 147 64 155 72 1 Qbar
+rlabel metal1 17 -2 25 6 1 D
+rlabel metal1 77 -2 85 6 1 n2_dff
+rlabel metal1 89 -2 97 6 1 CLK
+rlabel metal1 115 -2 123 6 1 CLK
+rlabel metal1 127 -2 135 6 1 n3_dff
+rlabel metal1 157 -2 165 6 1 Qbar
+<< end >>

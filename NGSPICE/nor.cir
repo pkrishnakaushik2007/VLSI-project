@@ -1,0 +1,29 @@
+CMOS NOR2 TEST
+.include "TSMC_180nm.txt"
+
+.temp 27
+VDD vdd 0 DC 1.8
+
+VA a 0 PULSE(0 1.8 5n 20p 20p 10n 20n)
+VB b 0 PULSE(0 1.8 10n 20p 20p 20n 40n)
+
+.SUBCKT NOR2 A B Y VP VN
+MP1 Y A N1 VP CMOSP W=4.50u L=0.18u
+MP2 N1 B VP VP CMOSP W=4.50u L=0.18u
+MN1 Y A VN VN CMOSN W=0.90u L=0.18u
+MN2 Y B VN VN CMOSN W=0.90u L=0.18u
+.ENDS NOR2
+
+X1 a b y vdd 0 NOR2
+
+.control
+tran 2p 40n
+set curplottitle=NOR2_INPUT_A
+plot v(a)
+set curplottitle=NOR2_INPUT_B
+plot v(b)
+set curplottitle=NOR2_OUTPUT
+plot v(y)
+.endc
+
+.end

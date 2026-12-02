@@ -1,0 +1,43 @@
+.option scale=0.09u
+
+** SOURCE/DRAIN TIED
+M1000 u3 u3 u3 w_0_36# pfet w=20 l=2
++  ad=3200 pd=960 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1001 u3 u3 u3 w_0_36# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1002 i A gnd Gnd nfet w=20 l=2
++  ad=800 pd=240 as=800 ps=240
+M1003 u3 u3 i Gnd nfet w=20 l=2
++  ad=800 pd=240 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1004 u3 B u3 w_0_36# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1005 u3 B i Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1006 u3 A u3 w_0_36# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1007 u3 u3 u3 w_0_36# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 i B gnd Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 i A gnd Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 u3 u3 i Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1011 u3 A u3 w_0_36# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 i u3 gnd Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1013 u3 u3 u3 w_0_36# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1014 u3 B u3 w_0_36# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1015 u3 u3 i Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 w_0_36# Gnd 10.85fF

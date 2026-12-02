@@ -1,0 +1,60 @@
+TSPC HOLD TIME TEST
+.include "TSMC_180nm.txt"
+
+.temp 27
+
+.param THOLD=100p
+
+VDD vdd 0 DC 1.8
+
+* Clock 50% crossing is at 5ns.
+VCLK clk 0 PULSE(0 1.8 4.99n 20p 20p 5n 10n)
+
+* Data 50% falling crossing is THOLD after the clock edge.
+VD d 0 PWL(
++ 0n 1.8
++ {5n+THOLD-10p} 1.8
++ {5n+THOLD+10p} 0
++ 20n 0)
+
+.SUBCKT INV A Y VP VN
+MP1 Y A VP VP CMOSP W=2.25u L=0.18u
+MN1 Y A VN VN CMOSN W=0.90u L=0.18u
+.ENDS INV
+
+.SUBCKT TSPC_DFF D CLK Q VP VN
+
+MP3 N1 D VP VP CMOSP W=2.25u L=0.18u
+MP2 A CLK N1 VP CMOSP W=2.25u L=0.18u
+MN1 A D VN VN CMOSN W=0.90u L=0.18u
+
+MP6 B CLK VP VP CMOSP W=2.25u L=0.18u
+MN5 B A N2 VN CMOSN W=1.80u L=0.18u
+MN4 N2 CLK VN VN CMOSN W=1.80u L=0.18u
+
+MP9 QB B VP VP CMOSP W=2.25u L=0.18u
+MN8 QB CLK N3 VN CMOSN W=1.80u L=0.18u
+MN7 N3 B VN VN CMOSN W=1.80u L=0.18u
+
+XINV QB Q VP VN INV
+
+.ENDS TSPC_DFF
+
+XFF d clk q vdd 0 TSPC_DFF
+
+.control
+tran 2p 15n
+
+set curplottitle=HOLD_CLOCK
+plot v(clk)
+
+set curplottitle=HOLD_DATA
+plot v(d)
+
+set curplottitle=HOLD_OUTPUT
+plot v(q)
+
+meas tran q_after_edge FIND v(q) AT=5.5n
+.endc
+
+.end

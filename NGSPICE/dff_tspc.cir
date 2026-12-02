@@ -1,0 +1,69 @@
+TSPC POSITIVE EDGE DFF TEST
+.include "TSMC_180nm.txt"
+
+.temp 27
+.option plotwinsize=0
+
+VDD vdd 0 DC 1.8
+
+VCLK clk 0 PULSE(0 1.8 4.99n 20p 20p 5n 10n)
+
+VD d 0 PWL(
++ 0n 0
++ 12n 0 12.02n 1.8
++ 22n 1.8 22.02n 0
++ 32n 0 32.02n 1.8
++ 40n 1.8)
+
+.SUBCKT INV A Y VP VN
+MP1 Y A VP VP CMOSP W=2.25u L=0.18u
+MN1 Y A VN VN CMOSN W=0.90u L=0.18u
+.ENDS INV
+
+.SUBCKT TSPC_DFF D CLK Q VP VN
+
+* FIRST TSPC STAGE: D AND CLK
+
+MP3 N1 D VP VP CMOSP W=2.25u L=0.18u
+MP2 A CLK N1 VP CMOSP W=2.25u L=0.18u
+MN1 A D VN VN CMOSN W=0.90u L=0.18u
+
+* SECOND TSPC STAGE: A AND CLK
+
+MP6 B CLK VP VP CMOSP W=2.25u L=0.18u
+MN5 B A N2 VN CMOSN W=1.80u L=0.18u
+MN4 N2 CLK VN VN CMOSN W=1.80u L=0.18u
+
+* THIRD TSPC STAGE: B AND CLK
+
+MP9 QB B VP VP CMOSP W=2.25u L=0.18u
+MN8 QB CLK N3 VN CMOSN W=1.80u L=0.18u
+MN7 N3 B VN VN CMOSN W=1.80u L=0.18u
+
+* OUTPUT RESTORATION
+
+XINV QB Q VP VN INV
+
+.ENDS TSPC_DFF
+
+XFF d clk q vdd 0 TSPC_DFF
+
+.control
+tran 2p 40n
+
+set curplottitle=TSPC_CLOCK
+plot v(clk)
+
+set curplottitle=TSPC_DATA
+plot v(d)
+
+set curplottitle=TSPC_OUTPUT
+plot v(q)
+
+meas tran tcq_rise TRIG v(clk) VAL=0.9 RISE=1 TD=10n TARG v(q) VAL=0.9 RISE=1 TD=10n
+
+meas tran tcq_fall TRIG v(clk) VAL=0.9 RISE=1 TD=20n TARG v(q) VAL=0.9 FALL=1 TD=20n
+
+.endc
+
+.end

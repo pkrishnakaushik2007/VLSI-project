@@ -1,0 +1,18 @@
+.option scale=0.09u
+
+M1000 out A out Gnd nfet w=20 l=2
++  ad=1200 pd=360 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1001 out out out w_0_36# pfet w=20 l=2
++  ad=800 pd=240 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1002 out B out Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+** SOURCE/DRAIN TIED
+M1003 out out out Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1004 pint A out w_0_36# pfet w=20 l=2
++  ad=200 pd=60 as=0 ps=0
+M1005 out B pint w_0_36# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 w_0_36# Gnd 5.06fF

@@ -1,0 +1,536 @@
+REGISTERED FOUR BIT CLA FINAL CIRCUIT
+.include "TSMC_180nm.txt"
+
+.temp 27
+.option plotwinsize=0
+
+VDD vdd 0 DC 1.8
+
+* ==========================================================
+* 1. CMOS INVERTER
+* ==========================================================
+
+.SUBCKT INV A Y VP VN
+MP1 Y A VP VP CMOSP W=2.25u L=0.18u
+MN1 Y A VN VN CMOSN W=0.90u L=0.18u
+.ENDS INV
+
+* ==========================================================
+* 2. CMOS NAND2
+* ==========================================================
+
+.SUBCKT NAND2 A B Y VP VN
+MP1 Y A VP VP CMOSP W=2.25u L=0.18u
+MP2 Y B VP VP CMOSP W=2.25u L=0.18u
+MN1 Y A N1 VN CMOSN W=1.80u L=0.18u
+MN2 N1 B VN VN CMOSN W=1.80u L=0.18u
+.ENDS NAND2
+
+* ==========================================================
+* 3. CMOS NOR2
+* ==========================================================
+
+.SUBCKT NOR2 A B Y VP VN
+MP1 Y A N1 VP CMOSP W=4.50u L=0.18u
+MP2 N1 B VP VP CMOSP W=4.50u L=0.18u
+MN1 Y A VN VN CMOSN W=0.90u L=0.18u
+MN2 Y B VN VN CMOSN W=0.90u L=0.18u
+.ENDS NOR2
+
+* ==========================================================
+* 4. CMOS AND2
+* ==========================================================
+
+.SUBCKT AND2 A B Y VP VN
+XN1 A B N1 VP VN NAND2
+XI1 N1 Y VP VN INV
+.ENDS AND2
+
+* ==========================================================
+* 5. CMOS OR2
+* ==========================================================
+
+.SUBCKT OR2 A B Y VP VN
+XN1 A B N1 VP VN NOR2
+XI1 N1 Y VP VN INV
+.ENDS OR2
+
+* ==========================================================
+* 6. CMOS XOR2
+* ==========================================================
+
+.SUBCKT XOR2 A B Y VP VN
+XIA A AB VP VN INV
+XIB B BB VP VN INV
+XN1 A BB N1 VP VN NAND2
+XN2 AB B N2 VP VN NAND2
+XN3 N1 N2 Y VP VN NAND2
+.ENDS XOR2
+
+* ==========================================================
+* 7. SPECIFIED OUTPUT INVERTER LOAD
+* ==========================================================
+
+.SUBCKT INV_LOAD A Y VP VN
+MP1 Y A VP VP CMOSP W=1.80u L=0.18u
+MN1 Y A VN VN CMOSN W=0.90u L=0.18u
+.ENDS INV_LOAD
+
+* ==========================================================
+* 8. TSPC POSITIVE EDGE DFF
+* ==========================================================
+
+.SUBCKT TSPC_DFF D CLK Q VP VN
+
+* FIRST STAGE
+
+MP3 N1 D VP VP CMOSP W=2.25u L=0.18u
+MP2 A CLK N1 VP CMOSP W=2.25u L=0.18u
+MN1 A D VN VN CMOSN W=0.90u L=0.18u
+
+* SECOND STAGE
+
+MP6 B CLK VP VP CMOSP W=2.25u L=0.18u
+MN5 B A N2 VN CMOSN W=1.80u L=0.18u
+MN4 N2 CLK VN VN CMOSN W=1.80u L=0.18u
+
+* THIRD STAGE
+
+MP9 QB B VP VP CMOSP W=2.25u L=0.18u
+MN8 QB CLK N3 VN CMOSN W=1.80u L=0.18u
+MN7 N3 B VN VN CMOSN W=1.80u L=0.18u
+
+* OUTPUT RESTORATION
+
+XINV QB Q VP VN INV
+
+.ENDS TSPC_DFF
+
+* ==========================================================
+* 9. COMBINATIONAL CLA4 CORE
+* ==========================================================
+
+.SUBCKT CLA4_CORE
++ A0 A1 A2 A3
++ B0 B1 B2 B3
++ CIN
++ S0 S1 S2 S3 COUT
++ VP VN
+
+* PROPAGATE GENERATION
+
+XP0 A0 B0 P0 VP VN XOR2
+XP1 A1 B1 P1 VP VN XOR2
+XP2 A2 B2 P2 VP VN XOR2
+XP3 A3 B3 P3 VP VN XOR2
+
+* GENERATE GENERATION
+
+XG0 A0 B0 G0 VP VN AND2
+XG1 A1 B1 G1 VP VN AND2
+XG2 A2 B2 G2 VP VN AND2
+XG3 A3 B3 G3 VP VN AND2
+
+* CARRY C1
+
+XT10 P0 CIN T10 VP VN AND2
+XC1 G0 T10 C1 VP VN OR2
+
+* CARRY C2
+
+XT20 P1 G0 T20 VP VN AND2
+XT21 P1 P0 T21 VP VN AND2
+XT22 T21 CIN T22 VP VN AND2
+
+XC2A G1 T20 C2A VP VN OR2
+XC2 C2A T22 C2 VP VN OR2
+
+* CARRY C3
+
+XT30 P2 G1 T30 VP VN AND2
+XT31 P2 P1 T31 VP VN AND2
+XT32 T31 G0 T32 VP VN AND2
+XT33 T31 P0 T33 VP VN AND2
+XT34 T33 CIN T34 VP VN AND2
+
+XC3A G2 T30 C3A VP VN OR2
+XC3B C3A T32 C3B VP VN OR2
+XC3 C3B T34 C3 VP VN OR2
+
+* CARRY C4
+
+XT40 P3 G2 T40 VP VN AND2
+XT41 P3 P2 T41 VP VN AND2
+XT42 T41 G1 T42 VP VN AND2
+XT43 T41 P1 T43 VP VN AND2
+XT44 T43 G0 T44 VP VN AND2
+XT45 T43 P0 T45 VP VN AND2
+XT46 T45 CIN T46 VP VN AND2
+
+XC4A G3 T40 C4A VP VN OR2
+XC4B C4A T42 C4B VP VN OR2
+XC4C C4B T44 C4C VP VN OR2
+XC4 C4C T46 COUT VP VN OR2
+
+* SUM GENERATION
+
+XS0 P0 CIN S0 VP VN XOR2
+XS1 P1 C1 S1 VP VN XOR2
+XS2 P2 C2 S2 VP VN XOR2
+XS3 P3 C3 S3 VP VN XOR2
+
+.ENDS CLA4_CORE
+
+* ==========================================================
+* 10. REGISTERED CLA4 PIPELINE
+*
+* INPUTS:
+* A[3:0], B[3:0], CIN
+*
+* OUTPUTS:
+* SUM[3:0], COUT
+* ==========================================================
+
+.SUBCKT CLA4_PIPE
++ A0 A1 A2 A3
++ B0 B1 B2 B3
++ CIN CLK
++ S0 S1 S2 S3 COUT
++ VP VN
+
+* INPUT REGISTER BANK A
+
+XFA0 A0 CLK AR0 VP VN TSPC_DFF
+XFA1 A1 CLK AR1 VP VN TSPC_DFF
+XFA2 A2 CLK AR2 VP VN TSPC_DFF
+XFA3 A3 CLK AR3 VP VN TSPC_DFF
+
+* INPUT REGISTER BANK B
+
+XFB0 B0 CLK BR0 VP VN TSPC_DFF
+XFB1 B1 CLK BR1 VP VN TSPC_DFF
+XFB2 B2 CLK BR2 VP VN TSPC_DFF
+XFB3 B3 CLK BR3 VP VN TSPC_DFF
+
+* CIN REGISTER
+
+XFC CIN CLK CR VP VN TSPC_DFF
+
+* COMBINATIONAL CLA CORE
+
+XCLA
++ AR0 AR1 AR2 AR3
++ BR0 BR1 BR2 BR3
++ CR
++ SX0 SX1 SX2 SX3 CX
++ VP VN CLA4_CORE
+
+* OUTPUT REGISTER BANK
+
+XFS0 SX0 CLK S0 VP VN TSPC_DFF
+XFS1 SX1 CLK S1 VP VN TSPC_DFF
+XFS2 SX2 CLK S2 VP VN TSPC_DFF
+XFS3 SX3 CLK S3 VP VN TSPC_DFF
+
+XFCOUT CX CLK COUT VP VN TSPC_DFF
+
+.ENDS CLA4_PIPE
+
+* ==========================================================
+* 11. INPUT VECTORS
+*
+* V1: 3+5+0 = 8
+* V2: 15+1+0 = 16
+* V3: 5+6+1 = 12
+* V4: 9+9+0 = 18
+* V5: 15+15+1 = 31
+* ==========================================================
+
+VA0 a0 0 DC 1.8
+
+VA1 a1 0 PWL(
++ 0n 1.8
++ 20.98n 1.8
++ 21.02n 0
++ 40.98n 0
++ 41.02n 1.8
++ 60n 1.8)
+
+VA2 a2 0 PWL(
++ 0n 0
++ 10.98n 0
++ 11.02n 1.8
++ 30.98n 1.8
++ 31.02n 0
++ 40.98n 0
++ 41.02n 1.8
++ 60n 1.8)
+
+VA3 a3 0 PWL(
++ 0n 0
++ 10.98n 0
++ 11.02n 1.8
++ 20.98n 1.8
++ 21.02n 0
++ 30.98n 0
++ 31.02n 1.8
++ 60n 1.8)
+
+VB0 b0 0 PWL(
++ 0n 1.8
++ 20.98n 1.8
++ 21.02n 0
++ 30.98n 0
++ 31.02n 1.8
++ 60n 1.8)
+
+VB1 b1 0 PWL(
++ 0n 0
++ 20.98n 0
++ 21.02n 1.8
++ 30.98n 1.8
++ 31.02n 0
++ 40.98n 0
++ 41.02n 1.8
++ 60n 1.8)
+
+VB2 b2 0 PWL(
++ 0n 1.8
++ 10.98n 1.8
++ 11.02n 0
++ 20.98n 0
++ 21.02n 1.8
++ 30.98n 1.8
++ 31.02n 0
++ 40.98n 0
++ 41.02n 1.8
++ 60n 1.8)
+
+VB3 b3 0 PWL(
++ 0n 0
++ 30.98n 0
++ 31.02n 1.8
++ 60n 1.8)
+
+VCIN cin 0 PWL(
++ 0n 0
++ 20.98n 0
++ 21.02n 1.8
++ 30.98n 1.8
++ 31.02n 0
++ 40.98n 0
++ 41.02n 1.8
++ 60n 1.8)
+
+* ==========================================================
+* 12. CLOCK
+* 50% rising crossing at 5ns.
+* ==========================================================
+
+VCLK clk 0 PULSE(0 1.8 4.99n 20p 20p 5n 10n)
+
+* ==========================================================
+* 13. STANDALONE COMBINATIONAL CORE CHECK
+* ==========================================================
+
+XCORE
++ a0 a1 a2 a3
++ b0 b1 b2 b3
++ cin
++ cs0 cs1 cs2 cs3 cc4
++ vdd 0 CLA4_CORE
+
+* COMBINATIONAL SUM LOADS
+
+XCL0 cs0 cl0 vdd 0 INV_LOAD
+XCL1 cs1 cl1 vdd 0 INV_LOAD
+XCL2 cs2 cl2 vdd 0 INV_LOAD
+XCL3 cs3 cl3 vdd 0 INV_LOAD
+
+* ==========================================================
+* 14. COMPLETE REGISTERED CLA4
+* ==========================================================
+
+XPIPE
++ a0 a1 a2 a3
++ b0 b1 b2 b3
++ cin clk
++ sum0 sum1 sum2 sum3 cout
++ vdd 0 CLA4_PIPE
+
+* OUTPUT SUM LOADS
+
+XLOAD0 sum0 load0 vdd 0 INV_LOAD
+XLOAD1 sum1 load1 vdd 0 INV_LOAD
+XLOAD2 sum2 load2 vdd 0 INV_LOAD
+XLOAD3 sum3 load3 vdd 0 INV_LOAD
+
+* ==========================================================
+* 15. TRANSIENT SIMULATION
+* ==========================================================
+
+.control
+
+tran 2p 60n 0 2p
+
+* CLOCK AND CIN
+
+set curplottitle=CLA4_CLOCK
+plot v(clk)
+
+set curplottitle=CLA4_CIN
+plot v(cin)
+
+* INPUT A
+
+set curplottitle=CLA4_A0
+plot v(a0)
+
+set curplottitle=CLA4_A1
+plot v(a1)
+
+set curplottitle=CLA4_A2
+plot v(a2)
+
+set curplottitle=CLA4_A3
+plot v(a3)
+
+* INPUT B
+
+set curplottitle=CLA4_B0
+plot v(b0)
+
+set curplottitle=CLA4_B1
+plot v(b1)
+
+set curplottitle=CLA4_B2
+plot v(b2)
+
+set curplottitle=CLA4_B3
+plot v(b3)
+
+* COMBINATIONAL CLA
+
+set curplottitle=CLA4_CORE_S0
+plot v(cs0)
+
+set curplottitle=CLA4_CORE_S1
+plot v(cs1)
+
+set curplottitle=CLA4_CORE_S2
+plot v(cs2)
+
+set curplottitle=CLA4_CORE_S3
+plot v(cs3)
+
+set curplottitle=CLA4_CORE_COUT
+plot v(cc4)
+
+* REGISTERED OUTPUTS
+
+set curplottitle=CLA4_REG_S0
+plot v(sum0)
+
+set curplottitle=CLA4_REG_S1
+plot v(sum1)
+
+set curplottitle=CLA4_REG_S2
+plot v(sum2)
+
+set curplottitle=CLA4_REG_S3
+plot v(sum3)
+
+set curplottitle=CLA4_REG_COUT
+plot v(cout)
+
+* OUTPUT LOADS
+
+set curplottitle=CLA4_LOAD0
+plot v(load0)
+
+set curplottitle=CLA4_LOAD1
+plot v(load1)
+
+set curplottitle=CLA4_LOAD2
+plot v(load2)
+
+set curplottitle=CLA4_LOAD3
+plot v(load3)
+
+* COMBINATIONAL RESULT SAMPLES
+* Vector 1 at 5.5ns
+* Vector 2 at 15.5ns
+* Vector 3 at 25.5ns
+* Vector 4 at 35.5ns
+* Vector 5 at 45.5ns
+
+meas tran core_v1_s0 FIND v(cs0) AT=5.5n
+meas tran core_v1_s1 FIND v(cs1) AT=5.5n
+meas tran core_v1_s2 FIND v(cs2) AT=5.5n
+meas tran core_v1_s3 FIND v(cs3) AT=5.5n
+meas tran core_v1_c4 FIND v(cc4) AT=5.5n
+
+meas tran core_v2_s0 FIND v(cs0) AT=15.5n
+meas tran core_v2_s1 FIND v(cs1) AT=15.5n
+meas tran core_v2_s2 FIND v(cs2) AT=15.5n
+meas tran core_v2_s3 FIND v(cs3) AT=15.5n
+meas tran core_v2_c4 FIND v(cc4) AT=15.5n
+
+meas tran core_v3_s0 FIND v(cs0) AT=25.5n
+meas tran core_v3_s1 FIND v(cs1) AT=25.5n
+meas tran core_v3_s2 FIND v(cs2) AT=25.5n
+meas tran core_v3_s3 FIND v(cs3) AT=25.5n
+meas tran core_v3_c4 FIND v(cc4) AT=25.5n
+
+meas tran core_v4_s0 FIND v(cs0) AT=35.5n
+meas tran core_v4_s1 FIND v(cs1) AT=35.5n
+meas tran core_v4_s2 FIND v(cs2) AT=35.5n
+meas tran core_v4_s3 FIND v(cs3) AT=35.5n
+meas tran core_v4_c4 FIND v(cc4) AT=35.5n
+
+meas tran core_v5_s0 FIND v(cs0) AT=45.5n
+meas tran core_v5_s1 FIND v(cs1) AT=45.5n
+meas tran core_v5_s2 FIND v(cs2) AT=45.5n
+meas tran core_v5_s3 FIND v(cs3) AT=45.5n
+meas tran core_v5_c4 FIND v(cc4) AT=45.5n
+
+* REGISTERED OUTPUT SAMPLES
+* Output vector 1 at 15.5ns
+* Output vector 2 at 25.5ns
+* Output vector 3 at 35.5ns
+* Output vector 4 at 45.5ns
+* Output vector 5 at 55.5ns
+
+meas tran pipe_v1_s0 FIND v(sum0) AT=15.5n
+meas tran pipe_v1_s1 FIND v(sum1) AT=15.5n
+meas tran pipe_v1_s2 FIND v(sum2) AT=15.5n
+meas tran pipe_v1_s3 FIND v(sum3) AT=15.5n
+meas tran pipe_v1_c4 FIND v(cout) AT=15.5n
+
+meas tran pipe_v2_s0 FIND v(sum0) AT=25.5n
+meas tran pipe_v2_s1 FIND v(sum1) AT=25.5n
+meas tran pipe_v2_s2 FIND v(sum2) AT=25.5n
+meas tran pipe_v2_s3 FIND v(sum3) AT=25.5n
+meas tran pipe_v2_c4 FIND v(cout) AT=25.5n
+
+meas tran pipe_v3_s0 FIND v(sum0) AT=35.5n
+meas tran pipe_v3_s1 FIND v(sum1) AT=35.5n
+meas tran pipe_v3_s2 FIND v(sum2) AT=35.5n
+meas tran pipe_v3_s3 FIND v(sum3) AT=35.5n
+meas tran pipe_v3_c4 FIND v(cout) AT=35.5n
+
+meas tran pipe_v4_s0 FIND v(sum0) AT=45.5n
+meas tran pipe_v4_s1 FIND v(sum1) AT=45.5n
+meas tran pipe_v4_s2 FIND v(sum2) AT=45.5n
+meas tran pipe_v4_s3 FIND v(sum3) AT=45.5n
+meas tran pipe_v4_c4 FIND v(cout) AT=45.5n
+
+meas tran pipe_v5_s0 FIND v(sum0) AT=55.5n
+meas tran pipe_v5_s1 FIND v(sum1) AT=55.5n
+meas tran pipe_v5_s2 FIND v(sum2) AT=55.5n
+meas tran pipe_v5_s3 FIND v(sum3) AT=55.5n
+meas tran pipe_v5_c4 FIND v(cout) AT=55.5n
+
+.endc
+
+.end

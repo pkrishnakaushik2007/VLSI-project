@@ -1,0 +1,23 @@
+.option scale=0.01u
+
+M1000 Cout Ncg gnd Gnd nfet w=180 l=18
++  ad=16200 pd=540 as=48600 ps=1620
+M1001 Cout Ncg VDD w_0_36# pfet w=180 l=18
++  ad=16200 pd=540 as=81000 ps=2700
+M1002 i_mb MODE gnd Gnd nfet w=180 l=18
++  ad=16200 pd=540 as=0 ps=0
+M1003 Ncg MODEB i_cg Gnd nfet w=180 l=18
++  ad=16200 pd=540 as=16200 ps=540
+M1004 MODEB MODE VDD w_0_36# pfet w=180 l=18
++  ad=32400 pd=1080 as=0 ps=0
+M1005 MODEB MODE i_mb Gnd nfet w=180 l=18
++  ad=16200 pd=540 as=0 ps=0
+M1006 MODEB MODE VDD w_0_36# pfet w=180 l=18
++  ad=0 pd=0 as=0 ps=0
+M1007 Ncg MODEB VDD w_0_36# pfet w=180 l=18
++  ad=32400 pd=1080 as=0 ps=0
+M1008 i_cg Cin gnd Gnd nfet w=180 l=18
++  ad=0 pd=0 as=0 ps=0
+M1009 Ncg Cin VDD w_0_36# pfet w=180 l=18
++  ad=0 pd=0 as=0 ps=0
+C0 w_0_36# Gnd 7.59fF

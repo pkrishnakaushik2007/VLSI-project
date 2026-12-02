@@ -1,0 +1,97 @@
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * post-layout ngspice simulation: cmos inverter (from inv_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+out                                        1.8
+in                                           0
+vdd                                        1.8
+out_load                           7.12264e-09
+vin#branch                                   0
+vdd#branch                        -3.08435e-11
+vw_tie#branch                     -2.38303e-20
+
+ Reference value :  1.00550e-09 Reference value :  1.99750e-09 Reference value :  3.14550e-09 Reference value :  4.26850e-09 Reference value :  5.28550e-09 Reference value :  6.10050e-09 Reference value :  7.18750e-09 Reference value :  8.33350e-09 Reference value :  9.44850e-09 Reference value :  1.05565e-08 Reference value :  1.15995e-08 Reference value :  1.28135e-08 Reference value :  1.39615e-08
+No. of Data Rows : 15026
+
+  Measurements for Transient Analysis
+
+tphl                =  2.61119e-11 targ=  1.05111e-09 trig=  1.02500e-09
+tplh                =  4.54915e-11 targ=  5.12049e-09 trig=  5.07500e-09
+tpd                 =  3.58017e-11
+tfall               =  3.17892e-11 targ=  1.06931e-09 trig=  1.03752e-09
+trise               =  6.62066e-11 targ=  5.16408e-09 trig=  5.09787e-09
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+out                                        1.8
+in                                           0
+vdd                                        1.8
+out_load                           7.12264e-09
+vin#branch                                   0
+vdd#branch                        -3.08435e-11
+vw_tie#branch                     -2.38303e-20
+
+ Reference value :  1.24280e-10 Reference value :  1.16950e-09 Reference value :  2.34150e-09 Reference value :  3.55850e-09 Reference value :  4.75050e-09 Reference value :  5.66850e-09 Reference value :  6.57750e-09 Reference value :  7.74550e-09 Reference value :  8.89150e-09 Reference value :  1.00845e-08 Reference value :  1.11565e-08 Reference value :  1.22285e-08 Reference value :  1.34075e-08 Reference value :  1.45395e-08
+No. of Data Rows : 15026
+
+  Measurements for Transient Analysis
+
+Error in netlist line no. 31, new internal line no. 109:
+
+insertnumber: fails.
+  s = ".meas tran tpd param=    3.580173867845946e-11   " u="  3.580173867845946e-11  " id=0
+tphl                =  2.61119e-11 targ=  1.05111e-09 trig=  1.02500e-09
+tplh                =  4.54915e-11 targ=  5.12049e-09 trig=  5.07500e-09
+tpd                 =   failed
+tfall               =  3.17892e-11 targ=  1.06931e-09 trig=  1.03752e-09
+trise               =  6.62066e-11 targ=  5.16408e-09 trig=  5.09787e-09
+
+
+Total analysis time (seconds) = 2.0398
+
+Total elapsed time (seconds) = 2.049 
+
+Total DRAM available = 31785.699 MB.
+DRAM currently available = 17199.285 MB.
+Maximum ngspice program size =   91.984 MB.
+Current ngspice program size =   17.789 MB.
+
+Shared ngspice pages =   13.254 MB.
+Text (code) pages =    6.422 MB.
+Stack = 0 bytes.
+Library pages =   60.465 MB.
+

@@ -1,0 +1,923 @@
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+=== Nominal DFF Simulation (t_cq_LH, t_cq_HL, trise, tfall) ===
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  8.96280e-10 Reference value :  1.64550e-09 Reference value :  2.47450e-09 Reference value :  3.40950e-09 Reference value :  4.27650e-09 Reference value :  5.14250e-09 Reference value :  6.00750e-09 Reference value :  6.72750e-09 Reference value :  7.62350e-09 Reference value :  8.40650e-09 Reference value :  9.29950e-09 Reference value :  1.01275e-08 Reference value :  1.09295e-08 Reference value :  1.18285e-08
+No. of Data Rows : 12050
+
+Error: measure  t_cq_lh  trig(TARG) : out of interval
+ meas tran t_cq_lh trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+Warning from checkvalid: vector t_cq_lh is not available or has zero length.
+Error: RHS "(t_cq_lh + t_cq_hl) / 2" invalid
+Warning from checkvalid: vector t_cq_avg is not available or has zero length.
+t_cq_hl             =  1.45820e-10 targ=  6.17082e-09 trig=  6.02500e-09
+
+Error: measure  trise_q  trig(TRIG) : out of interval
+ meas tran trise_q trig v(q) val=0.18 td=1.5n rise=1 targ v(q) val=1.62 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+tfall_q             =  4.62374e-11 targ=  6.19505e-09 trig=  6.14881e-09
+
+=== Setup Time Sweep (CLK rising at 2.00ns; t_setup = 2.00n - D_rise at 5% t_cq degradation) ===
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  7.00280e-10 Reference value :  1.58450e-09 Reference value :  2.31750e-09 Reference value :  3.20750e-09
+No. of Data Rows : 4020
+
+Error: measure  tcq_su  trig(TARG) : out of interval
+ meas tran tcq_su trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_rise=1.50n (t_setup_candidate = 2.00n - 1.50n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  8.02800e-11 Reference value :  1.01228e-09 Reference value :  1.86950e-09 Reference value :  2.66050e-09 Reference value :  3.57450e-09
+No. of Data Rows : 4020
+
+Error: measure  tcq_su  trig(TARG) : out of interval
+ meas tran tcq_su trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_rise=1.70n (t_setup_candidate = 2.00n - 1.70n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  4.79280e-10 Reference value :  1.40628e-09 Reference value :  2.15950e-09 Reference value :  3.08150e-09
+No. of Data Rows : 4020
+
+Error: measure  tcq_su  trig(TARG) : out of interval
+ meas tran tcq_su trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_rise=1.80n (t_setup_candidate = 2.00n - 1.80n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  1.28000e-12 Reference value :  9.77280e-10 Reference value :  1.90750e-09 Reference value :  2.80850e-09 Reference value :  3.70250e-09
+No. of Data Rows : 4020
+
+Error: measure  tcq_su  trig(TARG) : out of interval
+ meas tran tcq_su trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_rise=1.85n (t_setup_candidate = 2.00n - 1.85n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  6.12280e-10 Reference value :  1.52828e-09 Reference value :  2.36050e-09 Reference value :  3.27250e-09
+No. of Data Rows : 4020
+
+Error: measure  tcq_su  trig(TARG) : out of interval
+ meas tran tcq_su trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_rise=1.90n (t_setup_candidate = 2.00n - 1.90n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  1.46280e-10 Reference value :  1.05228e-09 Reference value :  1.93250e-09 Reference value :  2.73350e-09 Reference value :  3.67350e-09
+No. of Data Rows : 4020
+
+Error: measure  tcq_su  trig(TARG) : out of interval
+ meas tran tcq_su trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_rise=1.92n (t_setup_candidate = 2.00n - 1.92n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  6.18280e-10 Reference value :  1.56028e-09 Reference value :  2.43650e-09 Reference value :  3.36550e-09
+No. of Data Rows : 4020
+
+Error: measure  tcq_su  trig(TARG) : out of interval
+ meas tran tcq_su trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_rise=1.94n (t_setup_candidate = 2.00n - 1.94n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  2.58280e-10 Reference value :  1.18928e-09 Reference value :  2.03050e-09 Reference value :  2.89950e-09 Reference value :  3.83150e-09
+No. of Data Rows : 4020
+
+Error: measure  tcq_su  trig(TARG) : out of interval
+ meas tran tcq_su trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_rise=1.96n (t_setup_candidate = 2.00n - 1.96n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  7.69280e-10 Reference value :  1.70228e-09 Reference value :  2.52150e-09 Reference value :  3.43450e-09
+No. of Data Rows : 4020
+
+Error: measure  tcq_su  trig(TARG) : out of interval
+ meas tran tcq_su trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_rise=1.98n (t_setup_candidate = 2.00n - 1.98n)
+
+=== Hold Time Sweep (D rises at 1.0n, falls after CLK=2.00ns; t_hold = D_fall - 2.00n) ===
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  3.55280e-10 Reference value :  1.22350e-09 Reference value :  2.06150e-09 Reference value :  2.90050e-09 Reference value :  3.85550e-09
+No. of Data Rows : 4026
+
+Error: measure  tcq_hd  trig(TARG) : out of interval
+ meas tran tcq_hd trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_fall=1.0n+1.50n (t_hold_candidate = 1.0n + 1.50n - 2.00n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  7.61280e-10 Reference value :  1.55150e-09 Reference value :  2.37950e-09 Reference value :  3.31050e-09
+No. of Data Rows : 4026
+
+Error: measure  tcq_hd  trig(TARG) : out of interval
+ meas tran tcq_hd trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_fall=1.0n+1.30n (t_hold_candidate = 1.0n + 1.30n - 2.00n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  2.09280e-10 Reference value :  1.12250e-09 Reference value :  1.93050e-09 Reference value :  2.69850e-09 Reference value :  3.57950e-09
+No. of Data Rows : 4026
+
+Error: measure  tcq_hd  trig(TARG) : out of interval
+ meas tran tcq_hd trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_fall=1.0n+1.20n (t_hold_candidate = 1.0n + 1.20n - 2.00n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  4.51280e-10 Reference value :  1.26450e-09 Reference value :  2.06450e-09 Reference value :  2.85650e-09 Reference value :  3.78650e-09
+No. of Data Rows : 4026
+
+Error: measure  tcq_hd  trig(TARG) : out of interval
+ meas tran tcq_hd trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_fall=1.0n+1.15n (t_hold_candidate = 1.0n + 1.15n - 2.00n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  7.23280e-10 Reference value :  1.51650e-09 Reference value :  2.27650e-09 Reference value :  3.19750e-09
+No. of Data Rows : 4026
+
+Error: measure  tcq_hd  trig(TARG) : out of interval
+ meas tran tcq_hd trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_fall=1.0n+1.10n (t_hold_candidate = 1.0n + 1.10n - 2.00n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  8.92800e-11 Reference value :  1.00150e-09 Reference value :  1.75950e-09 Reference value :  2.55950e-09 Reference value :  3.49650e-09
+No. of Data Rows : 4026
+
+Error: measure  tcq_hd  trig(TARG) : out of interval
+ meas tran tcq_hd trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_fall=1.0n+1.05n (t_hold_candidate = 1.0n + 1.05n - 2.00n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  4.30280e-10 Reference value :  1.24550e-09 Reference value :  2.05650e-09 Reference value :  2.90250e-09 Reference value :  3.81950e-09
+No. of Data Rows : 4026
+
+Error: measure  tcq_hd  trig(TARG) : out of interval
+ meas tran tcq_hd trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_fall=1.0n+1.02n (t_hold_candidate = 1.0n + 1.02n - 2.00n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  6.85280e-10 Reference value :  1.46850e-09 Reference value :  2.25650e-09 Reference value :  3.15150e-09
+No. of Data Rows : 4023
+
+Error: measure  tcq_hd  trig(TARG) : out of interval
+ meas tran tcq_hd trig v(clk) val=0.9 td=1.5n rise=1 targ v(q) val=0.9 td=1.5n rise=1 failed!
+
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+D_fall=1.0n+1.00n (t_hold_candidate = 1.0n + 1.00n - 2.00n)
+Reset re-loads circuit * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Circuit: * post-layout ngspice simulation: 11t tspc rising-edge d flip-flop (from dff_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+q                                      1.79867
+qbar                                  0.418877
+vdd                                        1.8
+d                                            0
+n2_dff                                     1.8
+tsp3_dff                           2.79393e-09
+clk                                          0
+n3_dff                                     1.8
+tsp2_dff                               1.41589
+tsp1_dff                                   1.8
+q_load                             7.33373e-09
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -8.70204e-07
+vw_tie#branch                     -1.38263e-12
+
+ Reference value :  5.42800e-11 Reference value :  9.73280e-10 Reference value :  1.70550e-09 Reference value :  2.58650e-09 Reference value :  3.52450e-09 Reference value :  4.43550e-09 Reference value :  5.27350e-09 Reference value :  6.11350e-09 Reference value :  6.91550e-09 Reference value :  7.85750e-09 Reference value :  8.64150e-09 Reference value :  9.54750e-09 Reference value :  1.03245e-08 Reference value :  1.12085e-08
+No. of Data Rows : 12050
+Note: Simulation executed from .control section 

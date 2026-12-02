@@ -1,0 +1,7 @@
+.option scale=0.09u
+
+M1000 out in VDD w_0_36# pfet w=20 l=2
++  ad=200 pd=60 as=200 ps=60
+M1001 out in gnd Gnd nfet w=20 l=2
++  ad=200 pd=60 as=200 ps=60
+C0 w_0_36# Gnd 2.31fF

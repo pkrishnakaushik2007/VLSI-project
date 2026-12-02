@@ -1,0 +1,113 @@
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * post-layout ngspice simulation: 2-input cmos or (nor2 + inv, from or_raw.txt)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+nor_out                                    1.8
+a                                            0
+b                                            0
+pint                                       1.8
+vdd                                        1.8
+out                                3.89498e-09
+out_load                                   1.8
+vb#branch                                    0
+va#branch                                    0
+vdd#branch                          -6.415e-11
+vw_tie#branch                     -1.80065e-12
+
+ Reference value :  9.91280e-10 Reference value :  1.98728e-09 Reference value :  2.98828e-09 Reference value :  3.98028e-09 Reference value :  4.98928e-09 Reference value :  5.74650e-09 Reference value :  6.61450e-09 Reference value :  7.59350e-09 Reference value :  8.60150e-09 Reference value :  9.50250e-09 Reference value :  1.02975e-08 Reference value :  1.12345e-08 Reference value :  1.21415e-08 Reference value :  1.28885e-08 Reference value :  1.39075e-08 Reference value :  1.48745e-08 Reference value :  1.56745e-08 Reference value :  1.66175e-08 Reference value :  1.75955e-08 Reference value :  1.86535e-08 Reference value :  1.96625e-08 Reference value :  2.06195e-08 Reference value :  2.16465e-08 Reference value :  2.25235e-08 Reference value :  2.35345e-08 Reference value :  2.45965e-08
+No. of Data Rows : 25044
+
+  Measurements for Transient Analysis
+
+tplh                =  9.66746e-11 targ=  5.12167e-09 trig=  5.02500e-09
+tphl                =  1.83062e-10 targ=  1.02581e-08 trig=  1.00750e-08
+tpd                 =  1.39868e-10
+trise               =  8.97893e-11 targ=  5.17886e-09 trig=  5.08907e-09
+tfall               =  7.91521e-11 targ=  1.02945e-08 trig=  1.02154e-08
+
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+nor_out                                    1.8
+a                                            0
+b                                            0
+pint                                       1.8
+vdd                                        1.8
+out                                3.89498e-09
+out_load                                   1.8
+vb#branch                                    0
+va#branch                                    0
+vdd#branch                          -6.415e-11
+vw_tie#branch                     -1.80065e-12
+
+ Reference value :  5.77280e-10 Reference value :  1.59828e-09 Reference value :  2.63128e-09 Reference value :  3.60228e-09 Reference value :  4.58128e-09 Reference value :  5.44650e-09 Reference value :  6.22750e-09 Reference value :  7.21850e-09 Reference value :  8.22450e-09 Reference value :  9.22350e-09 Reference value :  1.01895e-08 Reference value :  1.11005e-08 Reference value :  1.20835e-08 Reference value :  1.28375e-08 Reference value :  1.38615e-08 Reference value :  1.48905e-08 Reference value :  1.57155e-08 Reference value :  1.67425e-08 Reference value :  1.77545e-08 Reference value :  1.87915e-08 Reference value :  1.98235e-08 Reference value :  2.07745e-08 Reference value :  2.18145e-08 Reference value :  2.26655e-08 Reference value :  2.36525e-08 Reference value :  2.46525e-08
+No. of Data Rows : 25044
+
+  Measurements for Transient Analysis
+
+Error in netlist line no. 42, new internal line no. 124:
+
+insertnumber: fails.
+  s = ".meas tran tpd param=    1.398681050898252e-10   " u="  1.398681050898252e-10  " id=0
+tplh                =  9.66746e-11 targ=  5.12167e-09 trig=  5.02500e-09
+tphl                =  1.83062e-10 targ=  1.02581e-08 trig=  1.00750e-08
+tpd                 =   failed
+trise               =  8.97893e-11 targ=  5.17886e-09 trig=  5.08907e-09
+tfall               =  7.91521e-11 targ=  1.02945e-08 trig=  1.02154e-08
+
+
+Total analysis time (seconds) = 3.92763
+
+Total elapsed time (seconds) = 3.936 
+
+Total DRAM available = 31785.699 MB.
+DRAM currently available = 17272.352 MB.
+Maximum ngspice program size =   93.801 MB.
+Current ngspice program size =   19.984 MB.
+
+Shared ngspice pages =   13.746 MB.
+Text (code) pages =    6.422 MB.
+Stack = 0 bytes.
+Library pages =   62.281 MB.
+

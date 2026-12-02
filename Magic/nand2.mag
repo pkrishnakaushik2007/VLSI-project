@@ -1,0 +1,64 @@
+magic
+tech scmos
+<< nwell >>
+rect 0 36 72 72
+<< ndiffusion >>
+rect 10 8 32 28
+rect 22 8 44 28
+<< polysilicon >>
+rect 20 0 22 32
+rect 32 0 34 32
+rect 20 40 22 68
+rect 48 40 50 68
+<< ndcontact >>
+rect 12 16 16 20
+rect 36 16 40 20
+<< metal1 >>
+rect 10 14 18 22
+rect 34 14 42 22
+rect 10 50 18 58
+rect 22 50 30 58
+rect 38 50 46 58
+rect 50 50 58 58
+rect 32 16 44 56
+rect 24 50 70 58
+rect 24 34 70 40
+rect 64 14 70 58
+rect 8 76 56 80
+rect 10 52 18 80
+rect 38 52 46 80
+rect 10 14 18 22
+rect 17 -2 25 6
+rect 29 -2 53 6
+<< pdiffusion >>
+rect 10 44 32 64
+rect 38 44 60 64
+<< pdcontact >>
+rect 12 52 16 56
+rect 24 52 28 56
+rect 40 52 44 56
+rect 52 52 56 56
+<< labels >>
+rlabel ndiffusion 12 16 14 20 1 gnd
+rlabel ndiffusion 26 16 28 20 1 nint
+rlabel polysilicon 20 0 22 32 1 A
+rlabel ndiffusion 24 16 26 20 1 nint
+rlabel ndiffusion 38 16 40 20 1 out
+rlabel polysilicon 32 0 34 32 1 B
+rlabel pdiffusion 12 52 14 56 1 VDD
+rlabel pdiffusion 26 52 28 56 1 out
+rlabel polysilicon 20 40 22 68 1 A
+rlabel pdiffusion 40 52 42 56 1 VDD
+rlabel pdiffusion 54 52 56 56 1 out
+rlabel polysilicon 48 40 50 68 1 B
+rlabel metal1 32 16 44 56 1 out
+rlabel metal1 24 50 70 58 1 out
+rlabel metal1 24 34 70 40 1 out
+rlabel metal1 64 14 70 58 1 out
+rlabel metal1 8 76 56 80 1 VDD
+rlabel metal1 10 52 18 80 1 VDD
+rlabel metal1 38 52 46 80 1 VDD
+rlabel metal1 10 14 18 22 1 gnd
+rlabel metal1 17 -2 25 6 1 A
+rlabel metal1 29 -2 53 6 1 B
+<< end >>

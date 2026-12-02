@@ -1,0 +1,23 @@
+CMOS INVERTER TEST
+.include "TSMC_180nm.txt"
+
+.temp 27
+VDD vdd 0 DC 1.8
+VA a 0 PULSE(0 1.8 2n 20p 20p 5n 10n)
+
+.SUBCKT INV A Y VP VN
+MP1 Y A VP VP CMOSP W=2.25u L=0.18u
+MN1 Y A VN VN CMOSN W=0.90u L=0.18u
+.ENDS INV
+
+X1 a y vdd 0 INV
+
+.control
+tran 2p 20n
+set curplottitle=INV_INPUT
+plot v(a)
+set curplottitle=INV_OUTPUT
+plot v(y)
+.endc
+
+.end

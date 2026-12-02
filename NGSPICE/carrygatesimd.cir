@@ -1,0 +1,60 @@
+SIMD STATIC CMOS CARRY GATE TEST
+.include "TSMC_180nm.txt"
+
+.temp 27
+VDD vdd 0 DC 1.8
+
+VCOUT cout_low 0 PWL(
++ 0n 0
++ 9.98n 0 10.02n 1.8
++ 19.98n 1.8 20.02n 0
++ 29.98n 0 30.02n 1.8
++ 40n 1.8)
+
+VMODE mode 0 PWL(
++ 0n 0
++ 19.98n 0 20.02n 1.8
++ 40n 1.8)
+
+.SUBCKT INV A Y VP VN
+MP1 Y A VP VP CMOSP W=2.25u L=0.18u
+MN1 Y A VN VN CMOSN W=0.90u L=0.18u
+.ENDS INV
+
+.SUBCKT NAND2 A B Y VP VN
+MP1 Y A VP VP CMOSP W=2.25u L=0.18u
+MP2 Y B VP VP CMOSP W=2.25u L=0.18u
+MN1 Y A N1 VN CMOSN W=1.80u L=0.18u
+MN2 N1 B VN VN CMOSN W=1.80u L=0.18u
+.ENDS NAND2
+
+.SUBCKT SIMD_CARRY_GATE COUT_LOW MODE CIN_HIGH VP VN
+
+XMODEINV MODE MODE_B VP VN INV
+XNAND COUT_LOW MODE_B N1 VP VN NAND2
+XOUTINV N1 CIN_HIGH VP VN INV
+
+.ENDS SIMD_CARRY_GATE
+
+XGATE cout_low mode cin_high vdd 0 SIMD_CARRY_GATE
+
+.control
+tran 2p 40n
+
+set curplottitle=GATE_COUT
+plot v(cout_low)
+
+set curplottitle=GATE_MODE
+plot v(mode)
+
+set curplottitle=GATE_CIN_HIGH
+plot v(cin_high)
+
+meas tran gate_00 FIND v(cin_high) AT=5n
+meas tran gate_10 FIND v(cin_high) AT=15n
+meas tran gate_01 FIND v(cin_high) AT=25n
+meas tran gate_11 FIND v(cin_high) AT=35n
+
+.endc
+
+.end

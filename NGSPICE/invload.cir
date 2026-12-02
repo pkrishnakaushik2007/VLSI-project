@@ -1,0 +1,24 @@
+SPECIFIED SUM OUTPUT INVERTER LOAD TEST
+.include "TSMC_180nm.txt"
+
+.temp 27
+VDD vdd 0 DC 1.8
+
+VIN a 0 PULSE(0 1.8 2n 20p 20p 5n 10n)
+
+.SUBCKT INV_LOAD A Y VP VN
+MP1 Y A VP VP CMOSP W=1.80u L=0.18u
+MN1 Y A VN VN CMOSN W=0.90u L=0.18u
+.ENDS INV_LOAD
+
+X1 a y vdd 0 INV_LOAD
+
+.control
+tran 2p 20n
+set curplottitle=INVLOAD_INPUT
+plot v(a)
+set curplottitle=INVLOAD_OUTPUT
+plot v(y)
+.endc
+
+.end

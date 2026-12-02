@@ -1,0 +1,25 @@
+.option scale=0.09u
+
+M1000 Q Qbar VDD w_0_36# pfet w=20 l=2
++  ad=200 pd=60 as=800 ps=240
+M1001 gnd D n2_dff Gnd nfet w=20 l=2
++  ad=800 pd=240 as=200 ps=60
+M1002 tsp3_dff CLK Qbar Gnd nfet w=20 l=2
++  ad=200 pd=60 as=200 ps=60
+M1003 Qbar n3_dff VDD w_0_36# pfet w=20 l=2
++  ad=200 pd=60 as=0 ps=0
+M1004 tsp2_dff n2_dff n3_dff Gnd nfet w=20 l=2
++  ad=200 pd=60 as=200 ps=60
+M1005 n3_dff CLK VDD w_0_36# pfet w=20 l=2
++  ad=200 pd=60 as=0 ps=0
+M1006 tsp1_dff D VDD w_0_36# pfet w=20 l=2
++  ad=200 pd=60 as=0 ps=0
+M1007 gnd CLK tsp2_dff Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 gnd Qbar Q Gnd nfet w=20 l=2
++  ad=0 pd=0 as=200 ps=60
+M1009 n2_dff CLK tsp1_dff w_0_36# pfet w=20 l=2
++  ad=200 pd=60 as=0 ps=0
+M1010 gnd n3_dff tsp3_dff Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 w_0_36# Gnd 6.87fF
