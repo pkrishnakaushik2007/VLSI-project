@@ -30,8 +30,11 @@ KrishnaKaushik_2025102069/
 ├── Verilog/    RTL modules and self-checking testbenches (as submitted)
 ├── Fpga/       rtl/ and sim/ copies of the board RTL and testbenches;
 │               see Fpga/README.md for the constraint mapping
-└── Figures/    report figures: ngspice waveforms, Vivado simulation
-                screenshots, oscilloscope and board photographs
+└── Figures/    report figures: ngspice waveforms, MAGIC layout screenshots,
+                Vivado simulation screenshots, oscilloscope and board photos.
+                Every file is named KrishnaKaushik_2025102069_<question>_<item>,
+                e.g. I5_inv_postlayout.png, I7_layout_cla4_reg.png,
+                II1_layout_simd8_reg.png, III2_cla4_dso.png.
 ```
 
 ## How to run everything

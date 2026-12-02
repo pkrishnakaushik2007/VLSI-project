@@ -95,13 +95,13 @@ AND2 & 49.6 & -- & --\\\bottomrule
 The extracted nets are slower except XOR2, whose schematic stack has three internal NAND nodes that are lighter in layout. Figure~\ref{fig:pre_dff} and Fig.~\ref{fig:post_dff} show the DFF before and after layout; Q follows D at every rising edge. The combinational core was checked with five vectors (Table~\ref{tab:vectors}); the measured sum and carry match the arithmetic result in every case. The SIMD core results are given in Part II Q1.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.46\textwidth]{Figures/pre_dff.png}
+\includegraphics[width=0.46\textwidth]{Figures/KrishnaKaushik_2025102069_I4_dff_function_schematic.png}
 \caption{Schematic TSPC DFF: traces are CLK+4, D+2 and Q; Q captures D at each rising edge (deck \texttt{dff\_tspc.cir}).}
 \label{fig:pre_dff}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.46\textwidth]{Figures/post_dff.png}
+\includegraphics[width=0.46\textwidth]{Figures/KrishnaKaushik_2025102069_I4_dff_postlayout.png}
 \caption{Post-layout TSPC DFF with corrected startup: CLK+4, D+2, Q; $t_{cq,LH}=88.7$~ps at the 6~ns edge.}
 \label{fig:post_dff}
 \end{figure}
@@ -134,14 +134,40 @@ Post-layout & 89~ps & 146~ps & $\approx-41$~ps & $\approx-37$~ps\\\bottomrule
 
 The extracted parasitics slow $t_{cq}$ by 2.3$\times$ (LH) and 1.6$\times$ (HL). In the setup sweep, $t_{cq}$ stays at 88.7~ps down to a 60~ps offset, then rises to 97.8~ps at $-42$~ps (the 10\% point). In the hold sweep Q is correct down to $-35$~ps and collapses at $-40$~ps. Both times are negative because the TSPC first stage remains transparent for a short interval after the edge.
 
+Figure~\ref{fig:layout_dff} shows the Magic layout of the 11-transistor TSPC DFF; the DRC indicator in the Magic window is clear.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\textwidth]{Figures/KrishnaKaushik_2025102069_I4_layout_dff_tspc.png}
+\caption{MAGIC layout of the 11T TSPC DFF (cell \texttt{tspc\_dff.mag}), captured from the Magic window with the layer palette and DRC indicator.}
+\label{fig:layout_dff}
+\end{figure}
+
 \subsection{Q5. Layout of each block and pre/post comparison}
 Every block in \texttt{magic-project.zip} was drawn in Magic with \texttt{tech scmos} geometry on the SCN 6M DEEP grid, extracted to raw text, and converted to a simulation netlist with the 180~nm models and the extracted node capacitors. Two extraction issues were repaired in the netlists: tied source/drain labels on the NAND PMOS devices and floating n-well nodes, which are tied to $V_{DD}$ with a zero-volt source. The extracted capacitances are 2.31~fF (INV), 2.60~fF (NAND2) and 6.87~fF (DFF). Functional equivalence is confirmed by comparing the pre/post waveforms and the delays in Table~\ref{tab:gates}; no LVS log was included in the submitted zip, so the comparison is simulation-based.
+
+The cell layouts are shown in Fig.~\ref{fig:layout_cells}.
+
+\begin{figure}[H]\centering
+\begin{minipage}{0.31\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I5_layout_inv.png}\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I5_layout_nand2.png}\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I5_layout_xor2.png}\end{minipage}
+\caption{MAGIC layouts of the INV, NAND2 and XOR2 cells (\texttt{inv.mag}, \texttt{nand2.mag}, \texttt{xor2.mag}); each window shows the extracted geometry and a clear DRC indicator.}
+\label{fig:layout_cells}
+\end{figure}
 
 \subsection{Q6. Full circuit integration and worst-case delay}
 The registered netlist \texttt{cla4\_final.cir} instantiates the nine input DFFs, the CLA core and five output DFFs. Table~\ref{tab:vectors} confirms that the registered output shows the previous vector's result one clock later. The worst-case combinational path was simulated separately with $A=1111$, $B=0000$ and $C_0$ toggling, using the same subcircuits. The schematic delay is 311~ps ($S_3$ falling); the post-layout delay from \texttt{full\_circuit.sp} is 1.114~ns, a factor of 3.6. This is the limiting path for $f_{max}$.
 
 \subsection{Q7. Floor plan and pitches}
 The full layouts are flattened Magic cells. Their bounding boxes, read from the \texttt{<< checkpaint >>} rectangles, are $373.9\times214.7~\mu$m for \texttt{cla4\_reg.mag} ($4047\times2319\lambda$) and $625.9\times323.2~\mu$m for \texttt{simd8\_reg.mag} ($6847\times3524\lambda$). The I/O labels are on a regular grid: A and B input pads repeat every $400\lambda=36~\mu$m horizontally (\texttt{a0\_in} at $x=630\lambda$, \texttt{a1\_in} at $1030\lambda$, etc.; \texttt{sum0..sum3} at $x=400,800,1200,1600\lambda$). The vertical datapath rows (input registers, P/G logic, carry tree, sum, output registers) repeat every $365$--$425\lambda$, with a nominal pitch of $425\lambda=38.25~\mu$m between register rows. Cell heights are 72--80$\lambda$ (about 6.5--7.2~$\mu$m), and the inverter cell is $64\times72\lambda$. The regular 400$\lambda$ horizontal pitch allows the two CLA4 blocks of Part II to be abutted without changing the routing grid.
+
+Figure~\ref{fig:layout_cla4_reg} shows the complete registered CLA floorplan in Magic; the regular register and datapath rows are visible and the window reports DRC clear.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\textwidth]{Figures/KrishnaKaushik_2025102069_I7_layout_cla4_reg.png}
+\caption{MAGIC floorplan of the complete registered 4-bit CLA (\texttt{cla4\_reg.mag}); the 400$\lambda$ horizontal I/O pitch and the 365--425$\lambda$ vertical row pitch are visible.}
+\label{fig:layout_cla4_reg}
+\end{figure}
 
 \subsection{Q8. Extracted full-circuit simulation}
 The extracted \texttt{full\_circuit.sp} and \texttt{cla4\_reg.sp} were simulated with the same vector sequence. Table~\ref{tab:prepost} compares the two flows. The registered output clock-to-Q is 146~ps (sum) and 219~ps (carry) after layout; the extracted sum/fall slews are 56--119~ps.
@@ -176,7 +202,7 @@ $C_4$ & 965~ps (LH) & \textbf{1114~ps (HL)}\\\bottomrule
 \end{table}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.46\textwidth]{Figures/post_cla_full.png}
+\includegraphics[width=0.46\textwidth]{Figures/KrishnaKaushik_2025102069_I9_cla4_critical_path_postlayout.png}
 \caption{Post-layout critical path: CLK+10, $C_0$+8, $S_0$+6, $S_3$+4, $C_4$+2 and registered $co$; $C_0$ toggles at 4 and 9~ns.}
 \label{fig:post_cla_full}
 \end{figure}
@@ -190,12 +216,18 @@ The supply current of the extracted full circuit averaged over 2--12~ns (two clo
 \section{Part II: SIMD-Reconfigurable 8-bit Adder}
 
 \subsection{Q1. Architecture and mode verification}
-Two instances of the CLA4 core form CLA0 (bits 0--3) and CLA1 (bits 4--7). The inter-block carry is $C_{in,1}=C_{out,0}\cdot\overline{\texttt{SIMD\_MODE}}$. In 8-bit mode (MODE=0) the carry passes and the design is a normal 8-bit adder; in dual 4-bit mode (MODE=1) the carry is forced low so each nibble adds independently. For $A=0\times2F$, $B=0\times35$, $C_0=0$, ngspice gives $S=0\times64$ with $C_{out,0}=1$ in mode 0 and $S=0\times54$ in mode 1, exactly as expected. Figure~\ref{fig:pre_simd} shows the mode transition at 8~ns.
+Two instances of the CLA4 core form CLA0 (bits 0--3) and CLA1 (bits 4--7). The inter-block carry is $C_{in,1}=C_{out,0}\cdot\overline{\texttt{SIMD\_MODE}}$. In 8-bit mode (MODE=0) the carry passes and the design is a normal 8-bit adder; in dual 4-bit mode (MODE=1) the carry is forced low so each nibble adds independently. For $A=0\times2F$, $B=0\times35$, $C_0=0$, ngspice gives $S=0\times64$ with $C_{out,0}=1$ in mode 0 and $S=0\times54$ in mode 1, exactly as expected. Figure~\ref{fig:pre_simd} shows the mode transition at 8~ns and Fig.~\ref{fig:layout_simd8} shows the complete Magic layout of the reconfigurable adder.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.46\textwidth]{Figures/pre_simd8.png}
+\includegraphics[width=0.46\textwidth]{Figures/KrishnaKaushik_2025102069_II1_simd8_modes_schematic.png}
 \caption{Schematic SIMD8: MODE+8, $C_{out,0}$+6, $C_{in,1}$+4, $S_4$+2 and $S_7$; mode 0 gives $0\times64$, mode 1 gives $0\times54$.}
 \label{fig:pre_simd}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\textwidth]{Figures/KrishnaKaushik_2025102069_II1_layout_simd8_reg.png}
+\caption{MAGIC layout of the 8-bit SIMD-reconfigurable adder (\texttt{simd8\_reg.mag}): two CLA4 macros, the carry-gating cell and the register banks.}
+\label{fig:layout_simd8}
 \end{figure}
 
 \subsection{Q2. Carry-gating cell}
@@ -217,7 +249,7 @@ $C_{out,0}$ & MODE & $C_{in,1}$\\\midrule
 The extracted \texttt{simd8\_reg.sp} uses the worst-case $A=0xFF$, $B=0x00$ vector. In mode 0 (8-bit) the carry traverses both CLA blocks: $t_{pd}(C_0\to S_7)=1.802$~ns and $t_{pd}(C_0\to C_{out})=1.689$~ns; the carry-gating cell itself contributes 217~ps from $C_{out,0}$ to $C_{in,1}$. In mode 1 only the lower nibble switches: $t_{pd}(C_0\to S_3)=810$~ps and to $C_{out,0}=739$~ps, while the upper carry-in stays below 1.3~mV. Figure~\ref{fig:post_simd} shows both phases.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.46\textwidth]{Figures/post_simd8.png}
+\includegraphics[width=0.46\textwidth]{Figures/KrishnaKaushik_2025102069_II3_simd8_postlayout.png}
 \caption{Post-layout SIMD8: CLK+12, MODE+10, $C_0$+8, $C_{out,0}$+6, $C_{in,1}$+4, $S_7$+2 and $C_{out}$; 8-bit phase before 18~ns, dual-4-bit phase after.}
 \label{fig:post_simd}
 \end{figure}
@@ -239,7 +271,7 @@ Power penalty & -- & 0.91~\% & $-29$\,\%\\\bottomrule
 \end{table}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.46\textwidth]{Figures/post_simd_baseline.png}
+\includegraphics[width=0.46\textwidth]{Figures/KrishnaKaushik_2025102069_II4_simd8_baseline_postlayout.png}
 \caption{Baseline direct 8-bit CLA after removing the gating cell: $C_0$+6, $C_{out,0}$+4, $S_7$+2 and $C_{out}$; $C_0\to S_7=1.711$~ns.}
 \label{fig:post_base}
 \end{figure}
@@ -250,13 +282,13 @@ Power penalty & -- & 0.91~\% & $-29$\,\%\\\bottomrule
 \texttt{kkcla4\_xdcfix.v} implements \texttt{cla4\_registered\_xdc} with input registers, continuous assignments for $p_i,g_i,c_1\ldots c_4$ and non-blocking sum/carry updates on \texttt{posedge clk}. \texttt{kksimd8\_xdcfix.v} implements \texttt{simd8\_comb\_xdc} with two independently written CLA4 sections and \texttt{assign cin1 = simd\_mode ? 1'b0 : c0\_4}, wrapped in \texttt{fpga\_top} with output registers and a divided scope clock. Both testbenches were run with Icarus Verilog: \texttt{tb\_kkcla4\_xdcfix.v} passes 512 operand/$C_0$ combinations plus the scope-enable check, and \texttt{tb\_kksimd8\_xdcfix.v} passes all 262144 input/mode combinations plus the scope check, with zero errors. Vivado behavioural waveforms (Fig.~\ref{fig:vivado_cla}) show the registered sum incrementing 00, 01, \ldots, 0F; the SIMD waveform of Fig.~\ref{fig:vivado_simd} shows the mode-0 full sum and mode-1 split nibbles.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\textwidth]{Figures/vivado_cla.png}
+\includegraphics[width=0.9\textwidth]{Figures/KrishnaKaushik_2025102069_III1_cla4_vivado.png}
 \caption{Vivado behavioural simulation of \texttt{tb\_kkcla4\_xdcfix}: A, B, Cin and the registered SUM sequence.}
 \label{fig:vivado_cla}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\textwidth]{Figures/vivado_simd.png}
+\includegraphics[width=0.9\textwidth]{Figures/KrishnaKaushik_2025102069_III1_simd8_vivado.png}
 \caption{Vivado behavioural simulation of \texttt{tb\_kksimd8\_xdcfix}: operands, SIMD mode, sum and the two carry outputs.}
 \label{fig:vivado_simd}
 \end{figure}
@@ -265,7 +297,7 @@ Power penalty & -- & 0.91~\% & $-29$\,\%\\\bottomrule
 The XDC-constrained top level maps $sw[3{:}0]=A$, $sw[7{:}4]=B$, \texttt{btnU}=$C_0$, \texttt{btnR}=SIMD mode, \texttt{btnC}=reset, \texttt{btnL}=slow scope update; SUM and $C_{out}$ go to \texttt{ja[4:0]} and internal carries to \texttt{jb[7:0]}, with LEDs mirroring the result. Both designs synthesize and implement on the allocated FPGA board. In hardware the switches are set to the same vectors used in simulation and the Pmod outputs are observed on a Keysight EDUX1052A DSO (Fig.~\ref{fig:dso}). The divided scope clock measures 195.31~kHz at the scope, and the sum/carry transitions follow the input changes with no functional error, confirming the post-synthesis behaviour.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.46\textwidth]{Figures/dso_sum.png}
+\includegraphics[width=0.46\textwidth]{Figures/KrishnaKaushik_2025102069_III2_cla4_dso.png}
 \caption{DSO capture of the FPGA output: yellow sum/carry trace and green clock trace (195.31~kHz measured).}
 \label{fig:dso}
 \end{figure}
@@ -327,42 +359,42 @@ assign cout = {c1_4, c0_4};
 All plots below are ngspice hardcopy outputs of the submitted decks; each carries the deck's \texttt{curplottitle}. Pre-layout plots come from \texttt{*.cir}, post-layout plots from the Magic-extracted \texttt{*.sp} netlists.
 
 \begin{figure}[H]\centering
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_inv.png}\end{minipage}\hfill
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/post_inv.png}\end{minipage}
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I3_inv_schematic.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I5_inv_postlayout.png}\end{minipage}
 \caption{Inverter input/output: schematic (left) and post-layout (right).}
 \end{figure}
 \begin{figure}[H]\centering
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_nand.png}\end{minipage}\hfill
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/post_nand.png}\end{minipage}
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I3_nand2_schematic.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I5_nand2_postlayout.png}\end{minipage}
 \caption{NAND2: schematic (left) and post-layout (right).}
 \end{figure}
 \begin{figure}[H]\centering
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_nor.png}\end{minipage}\hfill
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_or.png}\end{minipage}
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I3_nor2_schematic.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I3_or2_schematic.png}\end{minipage}
 \caption{NOR2 (left) and OR2 (right), schematic.}
 \end{figure}
 \begin{figure}[H]\centering
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_xor.png}\end{minipage}\hfill
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_and.png}\end{minipage}
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I3_xor2_schematic.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I3_and2_schematic.png}\end{minipage}
 \caption{XOR2 (left) and AND2 (right), schematic.}
 \end{figure}
 \begin{figure}[H]\centering
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_invload.png}\end{minipage}\hfill
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_cla_core.png}\end{minipage}
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I3_inv_load_schematic.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I3_cla4_core_schematic.png}\end{minipage}
 \caption{Specified inverter load (left) and 4-bit CLA core outputs (right), schematic.}
 \end{figure}
 \begin{figure}[H]\centering
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_cla_full.png}\end{minipage}\hfill
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/pre_carrygate.png}\end{minipage}
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I6_cla4_registered_schematic.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_II2_carry_gate_schematic.png}\end{minipage}
 \caption{Registered CLA4 schematic (left) and SIMD carry-gate schematic (right).}
 \end{figure}
 \begin{figure}[H]\centering
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/post_or.png}\end{minipage}\hfill
-\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/post_xor.png}\end{minipage}
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I5_or2_postlayout.png}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\includegraphics[width=\textwidth]{Figures/KrishnaKaushik_2025102069_I5_xor2_postlayout.png}\end{minipage}
 \caption{OR2 (left) and XOR2 (right), post-layout.}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.46\textwidth]{Figures/post_cla_reg.png}
+\includegraphics[width=0.46\textwidth]{Figures/KrishnaKaushik_2025102069_I8_cla4_registered_postlayout.png}
 \caption{Post-layout registered 4-bit CLA: CLK+10, $C_{in}$+8, $S_3$+6, $C_4$+4, registered sum3+2 and cout.}
 \end{figure}
 
